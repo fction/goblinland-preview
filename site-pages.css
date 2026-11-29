@@ -163,15 +163,8 @@
 .info-page .directory-rows a{display:inline-flex;min-height:44px;align-items:center;font-size:18px}
 .info-page .contact-bottom{display:grid;grid-template-columns:1fr 1fr;gap:64px}
 .info-page .rules-list{margin-top:0}
-.info-page #contact.site-footer{min-height:0;height:auto;border-top:1px solid var(--page-line);isolation:isolate;z-index:1}
+.info-page #contact.site-footer{border-top:1px solid var(--page-line)}
 .info-page #contact.site-footer::before,.info-page #contact.site-footer::after{content:none}
-.info-page #contact .footer-columns{display:grid}
-.info-page #contact .footer-brand img{height:auto;display:block}
-.info-page #contact .footer-brand>a{min-height:44px}
-.info-page #contact .footer-bottom svg{width:22px;height:22px}
-.info-page #contact .footer-group h2{max-width:none;font-size:13px;line-height:1.5;letter-spacing:.1em;font-weight:400;color:#b7bfc9}
-.info-page #contact .footer-bottom h2{font-size:13px;line-height:1.5;letter-spacing:.1em;font-weight:400;color:#b7bfc9}
-.info-page #contact .footer-bottom p{font-size:14px;margin:11px auto 0 0}
 html:not([data-page-ready]) .info-page .site-header.site-chrome{height:auto;min-height:64px}
 .info-page .page-skip{position:fixed;left:16px;top:-100px;z-index:50;background:#00FF59;color:#050704;padding:12px 20px}
 .info-page .page-skip:focus{top:8px}

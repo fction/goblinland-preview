@@ -10,7 +10,6 @@
   <div class="collection-panel">
     <script defer src="collection-trail.js"></script>
     <div class="collection-copy">
-      <p class="collection-label"><img src="collection-mark.svg" alt="" width="27" height="24"> Goblin Cards</p>
       <h1 id="collection-heading">Your money. Your terms.</h1>
       <p class="collection-summary">Physical and virtual cards for global spending, funded with crypto.</p>
       <div class="collection-actions"><a href="https://app.goblincards.com/order">Get your cards</a><a href="#how-it-works">How it works</a></div>
@@ -131,7 +130,7 @@
       <label><input type="radio" name="capabilities-card" value="physical" aria-controls="compare-content" checked><span>Physical</span></label>
       <label><input type="radio" name="capabilities-card" value="virtual" aria-controls="compare-content"><span>Virtual</span></label>
     </fieldset>
-    <h2 id="card-capabilities-heading">Compare your cards</h2>
+    <h2 id="card-capabilities-heading">Compare your cards.</h2>
     <div id="compare-content">
       <dl class="compare-values">
         <div>
@@ -148,7 +147,7 @@
         </div>
       </dl>
       <div class="compare-detail">
-        <h3 class="compare-swap"><span>Using your physical card</span><span>Using your virtual card</span></h3>
+        <h3 class="compare-swap"><span>Using your physical card.</span><span>Using your virtual card.</span></h3>
         <p class="compare-swap"><span>Shop online, pay for subscriptions or withdraw cash with no Goblin ATM fee.</span><span>Pay in stores with Apple Pay or Google Pay and shop online with 3D Secure.</span></p>
         <a class="compare-fees" href="./pricing/#fees">See all fees &amp; limits</a>
       </div>
@@ -157,7 +156,8 @@
 </section>
 
 <section id="next-section" class="account-section" aria-label="Your account">
-<div class="capabilities" id="capabilities"><div class="cap-stage"><div class="cap-layout">
+<div id="capabilities">
+<div class="capabilities"><div class="cap-stage"><div class="cap-layout">
 <h2 id="account-heading" class="cap-titles"><span data-step="0">One tap from home.</span><span data-step="1">Secure your sign-in.</span><span data-step="2">Both cards, one account.</span><span data-step="3">Confirm your card payment.</span></h2>
 <div class="cap-device"><div class="cap-screen"><img class="cap-status" src="assets/hero/order-iphone-status.png?v=silver-aligned" width="1320" height="186" alt="">
 <div class="story-screen story-home" data-step="0">
@@ -206,38 +206,110 @@
 <button class="cap-switch" type="button" hidden>Next screen</button>
 </div></div></div>
 <script defer src="capabilities-scroll.js"></script>
-<div class="member-guide" hidden>
+<div class="member-guide">
+  <div class="member-intro">
+   <h2 id="account-title">Your cards. <em>One dashboard.</em></h2>
+   <p>Check balances and fund your physical and virtual cards from one dashboard.</p>
+   <a class="member-open" data-destination="dashboard" href="https://app.goblincards.com/profile">Open dashboard <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="wallet-stage">
+  <figure class="wallet-demo">
+   <figcaption><span>app.goblincards.com</span><small>Demo account</small></figcaption>
+   <div class="desk-shell">
+    <nav class="desk-nav" aria-label="Dashboard preview">
+     <div class="desk-brand"><img src="intro-mark.svg" alt="" width="25" height="21">Goblin Cards</div>
+     <button type="button" data-view="overview" aria-current="page"><svg class="desk-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V14h-4v-4H6v4H2Z"/></svg>Overview</button>
+     <button type="button" data-view="activity"><svg class="desk-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h3l2-5 2.5 10 2-5H14"/></svg>Activity</button>
+    </nav>
+    <div class="desk-main">
+     <section aria-labelledby="desk-summary" data-screen="overview">
+      <h3 id="desk-summary">Overview</h3><p class="desk-label">Total card balance</p><strong class="desk-total">$1,240.50</strong>
+      <div class="desk-accounts">
+       <div class="desk-account">
+        <div class="wallet-art"><img loading="lazy" src="assets/hero/portrait-approved-Cash.png" width="622" height="982" alt=""></div>
+        <div class="desk-account-info"><span>Physical card</span><strong>$980.00</strong>
+         <button type="button" data-fund-card="physical" aria-label="Top up physical card">Top up</button>
+        </div>
+       </div>
+       <div class="desk-account">
+        <div class="wallet-art"><img loading="lazy" src="assets/hero/portrait-approved-Virtual.png" width="622" height="982" alt=""></div>
+        <div class="desk-account-info"><span>Virtual card</span><strong>$260.50</strong>
+         <button type="button" data-fund-card="virtual" aria-label="Top up virtual card">Top up</button>
+        </div>
+       </div>
+      </div>
+     </section>
+<section class="desk-history" aria-labelledby="desk-history-title">
+        <header><h4 id="desk-history-title">Recent activity</h4><label><span class="sr-only">Filter activity by card</span><select data-history-filter><option value="all">All cards</option><option value="Physical">Physical</option><option value="Virtual">Virtual</option></select></label></header>
+        <table class="desk-transactions" aria-labelledby="desk-history-title">
+         <thead><tr><th scope="col">Operation</th><th scope="col">Card</th><th scope="col">Amount</th><th scope="col">Date</th></tr></thead>
+         <tbody>
+          <tr data-history-card="Physical"><td><div class="desk-operation"><svg class="desk-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg><span>Card payment<small>Groceries<span class="desk-mobile-meta"> · Physical</span></small></span></div></td><td>Physical</td><td class="move-amount">−$42.80<small class="desk-mobile-meta">Today</small></td><td>Today</td></tr>
+          <tr data-history-card="Virtual"><td><div class="desk-operation"><svg class="desk-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg><span>Card payment<small>Online purchase<span class="desk-mobile-meta"> · Virtual</span></small></span></div></td><td>Virtual</td><td class="move-amount">−$19.50<small class="desk-mobile-meta">Today</small></td><td>Today</td></tr>
+          <tr data-history-card="Physical"><td><div class="desk-operation"><svg class="desk-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9m-4-4 4 4 4-4M2.5 13.5h11"/></svg><span>Top up<small>Crypto deposit<span class="desk-mobile-meta"> · Physical</span></small></span></div></td><td>Physical</td><td class="move-amount credit">+$250.00<small class="desk-mobile-meta">Yesterday</small></td><td>Yesterday</td></tr>
+          <tr data-history-card="Virtual"><td><div class="desk-operation"><svg class="desk-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9m-4-4 4 4 4-4M2.5 13.5h11"/></svg><span>Top up<small>Crypto deposit<span class="desk-mobile-meta"> · Virtual</span></small></span></div></td><td>Virtual</td><td class="move-amount credit">+$100.00<small class="desk-mobile-meta">Yesterday</small></td><td>Yesterday</td></tr>
+         </tbody>
+        </table>
+       </section>
+     <section hidden data-screen="fund" aria-labelledby="desk-fund">
+      <h3 id="desk-fund" tabindex="-1">Top up</h3>
+      <div class="desk-fund-grid">
+       <div class="desk-card">
+        <label for="demo-card">Destination card</label>
+        <select id="demo-card"><option value="physical">Physical card</option><option value="virtual">Virtual card</option></select>
+        <div class="wallet-art"><img id="demo-art" src="assets/hero/portrait-approved-Cash.png" width="622" height="982" alt=""></div>
+        <div class="desk-balance"><span>Current balance</span><strong id="demo-balance">$980.00</strong></div>
+       </div>
+       <div class="desk-deposit">
+        <h4>Deposit details</h4>
+        <div id="demo-physical"><label for="demo-asset">Asset</label>
+        <select id="demo-asset"><option value="BTC">Bitcoin · BTC</option><option value="ETH">Ethereum · ETH</option><option value="SOL">Solana · SOL</option><option value="XMR">Monero · XMR</option><option value="USDT">Tether · USDT</option></select>
+        <div class="desk-min"><span>Minimum deposit</span><strong>$100</strong></div></div>
+        <p id="demo-instructions" aria-live="polite">Open your dashboard for the BTC deposit address and network for your physical card.</p>
+        <a class="desk-action" href="https://app.goblincards.com/profile">Open deposit instructions <span aria-hidden="true">↗</span></a>
+       </div>
+      </div>
+     </section>
+    </div>
+   </div>
+  </figure>
+  </div>
+  <script defer src="wallet-preview.js"></script>
+  <dl class="member-features">
+   <div><dt><svg class="member-feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 6v5.5c0 4.3-3.3 7.8-8 10-4.7-2.2-8-5.7-8-10V6Z"/><path d="m8.8 11.6 2.2 2.2 4.4-4.6"/></svg>Account security</dt><dd>Secure your account with passkeys, YubiKey or two-factor authentication.</dd></div>
+   <div><dt><svg class="member-feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M7 11v2m5-2v2m5-2v2"/></svg>Verification codes</dt><dd>Receive verification code notifications for your virtual card.</dd></div>
+   <div><dt><svg class="member-feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18.7h4"/><rect x="9" y="6" width="6" height="6" rx="1.6"/></svg>Home-screen access</dt><dd>Open your dashboard from your phone’s home screen.</dd></div>
+  </dl>
   <aside class="member-invite" aria-labelledby="member-invite-title" hidden>
    <div><h3 id="member-invite-title">Need an invitation?</h3><p>Request your unique invitation link to get started.</p></div>
    <div class="member-channels"><a data-destination="telegramInvite" href="https://telegram.me/banklessinlatam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 17-6-3 16-5.4-4.3-3 2.3v-4l7.6-6.4-9.4 5Z"/></svg>Telegram</a><a data-destination="simplexInvite" href="https://smp15.simplex.im/a#_FERaDSXekZhfMrT5RLEw4Sqz9xyVVZjeBatS-NFcZI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h5l13 14h-5ZM3 19l6-6m6-4 4-4"/></svg>SimpleX</a></div>
   </aside>
  </div>
+</div>
 </section>
 <section id="how-it-works" class="info-section how-section" aria-labelledby="how-title">
  <div class="collection-guide">
   <div class="guide-intro">
-   <div class="guide-brand"><img src="collection-mark.svg" alt="" width="24" height="21">Goblin Cards</div>
-   <h2 id="how-title">How it works</h2>
-   <p>From ordering your cards to making your first payment.</p>
+   <h2 id="how-title">Crypto cards in 3 steps<span class="heading-period">.</span></h2>
+   <p>Use them online or in stores, whenever you like.</p>
    <a class="guide-order" href="https://app.goblincards.com/order">Get your cards</a>
   </div>
   <ol class="guide-steps" role="list" aria-label="Steps to get your cards">
-   <li id="guide-order-step"><div class="guide-media guide-order-art"><img src="assets/hero/order-phone-preview.webp?v=restored-order-background" width="1440" height="2988" alt="Goblin card order screen on iPhone" loading="lazy" decoding="async"></div><h3>Order your cards</h3><p>Pay $350 in supported crypto for a physical card and a virtual card.</p></li>
+   <li id="guide-order-step"><div class="guide-media guide-order-art"><img src="assets/hero/order-phone-preview.webp?v=restored-order-background" width="1440" height="2988" alt="Goblin card order screen on iPhone" loading="lazy" decoding="async"></div><h3>Order your cards.</h3><p>Pay $350 in supported crypto for a physical card and a virtual card.</p></li>
    <li id="guide-delivery-step">
     <div class="guide-media guide-delivery" role="img" aria-label="International UPS delivery or EU locker pickup">
-     <div class="delivery-art">
-      <img class="delivery-ups" src="assets/hero/delivery-ups.png" width="250" height="298" alt="">
-      <span class="delivery-or">or</span>
+     <div class="delivery-art" aria-hidden="true">
+      <img class="delivery-ups" src="assets/hero/delivery-ups-flat.svg" width="52" height="62" alt="">
       <div class="delivery-lock">
        <span class="delivery-lock-shackle"></span>
-       <span class="delivery-lock-body">
+       <div class="delivery-lock-body">
         <span class="delivery-lock-display">****</span>
-        <span class="delivery-lock-keys"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-       </span>
+        <div class="delivery-lock-keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+       </div>
       </div>
      </div>
     </div>
-    <h3>Choose delivery</h3><p>Choose tracked international shipping or EU locker delivery for your physical card.</p>
+    <h3>Choose delivery.</h3><p>Choose tracked international shipping or EU locker delivery for your physical card.</p>
    </li>
    <li id="guide-top-up">
     <div class="guide-media guide-transfer" role="img" aria-label="Example XMR top-up of $250 to Goblin Cards">
@@ -251,18 +323,15 @@
       <div><strong>Goblin Cards</strong><small class="transfer-credit">+$250.00</small></div>
      </div>
     </div>
-    <h3>Top up and spend</h3><p>Add crypto through your dashboard and check your card balance there.</p>
+    <h3>Top up and spend.</h3><p>Add crypto through your dashboard and check your card balance there.</p>
    </li>
   </ol>
  </div>
 </section>
 <section class="customer-reviews" id="reviews" aria-labelledby="reviews-title">
  <header class="review-intro">
-  <h2 id="reviews-title">What people are saying</h2>
-  <p class="review-sources">
-   <a class="review-score" href="https://www.trustpilot.com/review/goblincards.com"><svg width="0.9em" height="0.9em" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="m12 2.8 2.8 6 6.6.8-4.9 4.6 1.3 6.6-5.8-3.3-5.8 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>4.5+ on Trustpilot</a>
-   <span aria-hidden="true">&middot;</span> <span>Posts on X</span>
-  </p>
+  <h2 id="reviews-title">What people say<span class="heading-period">.</span></h2>
+  <p class="review-subtitle">Hear from people who use Goblin Cards.</p>
  </header>
  <div class="review-wall">
   <div class="review-grid">
@@ -272,7 +341,7 @@
       <span class="review-avatar" aria-hidden="true">P<img src="assets/reviews/x-beampaywallet.webp" width="36" height="36" alt="" loading="lazy" decoding="async"><span class="review-source"><svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.488 3.24H4.3l13.31 17.403Z"/></svg></span></span>
       <span class="review-byline"><span class="review-name">Private by default Wallet</span><span class="review-handle">@beampaywallet</span></span>
      </div>
-     <blockquote>Goblin Cards bridging the gap is huge, real privacy in everyday transactions is what crypto actually needs.</blockquote>
+     <blockquote>Goblin Cards bridging the gap is huge, <mark><span class="review-word-pair">real privacy</span> in everyday transactions</mark> is what crypto actually needs.</blockquote>
      <span class="review-original">View post</span>
      <span class="sr-only">Read the original on X</span>
     </a>
@@ -301,7 +370,7 @@
       <span class="review-avatar" aria-hidden="true">KD<img src="assets/reviews/tp-kirill-dernovich.webp" width="36" height="36" alt="" loading="lazy" decoding="async"><span class="review-source review-source--trustpilot"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M17.227 16.67l2.19 6.742-7.413-5.388 5.223-1.354zM24 9.31h-9.165L12.005.589l-2.84 8.723L0 9.3l7.422 5.397-2.84 8.714 7.422-5.388 4.583-3.326L24 9.311z"/></svg></span></span>
       <span class="review-byline"><span class="review-name">Kirill Dernovich</span><span class="review-handle">Trustpilot</span></span>
      </div>
-     <blockquote>Fast and secure delivery. Works smoothly out of the box. Perfect for traveling.</blockquote>
+     <blockquote><mark>Fast and secure delivery.</mark> Works smoothly out of the box. Perfect for traveling.</blockquote>
      <span class="review-original"><time datetime="2026-01-21">Jan 21, 2026</time></span>
      <span class="sr-only">Read the original on Trustpilot</span>
     </a>
@@ -310,7 +379,7 @@
       <span class="review-avatar" aria-hidden="true">N<img src="assets/reviews/x-noxswap.webp" width="36" height="36" alt="" loading="lazy" decoding="async"><span class="review-source"><svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.488 3.24H4.3l13.31 17.403Z"/></svg></span></span>
       <span class="review-byline"><span class="review-name">NoxSwap.io</span><span class="review-handle">@NoxSwap</span></span>
      </div>
-     <blockquote>Love to see it. Swap into XMR, withdraw, done. Clean work</blockquote>
+     <blockquote>Love to see it. <mark>Swap into XMR, withdraw, done.</mark> Clean work</blockquote>
      <span class="review-original">View post</span>
      <span class="sr-only">Read the original on X</span>
     </a>
@@ -319,7 +388,7 @@
       <span class="review-avatar" aria-hidden="true">R<img src="assets/reviews/x-imdusel.webp" width="36" height="36" alt="" loading="lazy" decoding="async"><span class="review-source"><svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.488 3.24H4.3l13.31 17.403Z"/></svg></span></span>
       <span class="review-byline"><span class="review-name">Robert St</span><span class="review-handle">@imDusel</span></span>
      </div>
-     <blockquote>No KYC, load with Monero. Great thing</blockquote>
+     <blockquote><mark>No KYC, load with Monero.</mark> Great thing</blockquote>
      <span class="review-original">View post</span>
      <span class="sr-only">Read the original on X</span>
     </a>
@@ -330,7 +399,7 @@
       <span class="review-avatar" aria-hidden="true">MA<span class="review-source review-source--trustpilot"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M17.227 16.67l2.19 6.742-7.413-5.388 5.223-1.354zM24 9.31h-9.165L12.005.589l-2.84 8.723L0 9.3l7.422 5.397-2.84 8.714 7.422-5.388 4.583-3.326L24 9.311z"/></svg></span></span>
       <span class="review-byline"><span class="review-name">Maria</span><span class="review-handle">Trustpilot</span></span>
      </div>
-     <blockquote>Amazing card works flawlessly. Shipping was quick and support very helpful whenever there were questions.</blockquote>
+     <blockquote>Amazing <mark>card works flawlessly.</mark> Shipping was quick and support very helpful whenever there were questions.</blockquote>
      <span class="review-original"><time datetime="2026-01-15">Jan 15, 2026</time></span>
      <span class="sr-only">Read the original on Trustpilot</span>
     </a>
@@ -339,7 +408,7 @@
       <span class="review-avatar" aria-hidden="true">R<img src="assets/reviews/x-imdusel.webp" width="36" height="36" alt="" loading="lazy" decoding="async"><span class="review-source"><svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.488 3.24H4.3l13.31 17.403Z"/></svg></span></span>
       <span class="review-byline"><span class="review-name">Robert St</span><span class="review-handle">@imDusel</span></span>
      </div>
-     <blockquote>No KYC, load with Monero. Great thing</blockquote>
+     <blockquote><mark>No KYC, load with Monero.</mark> Great thing</blockquote>
      <span class="review-original">View post</span>
      <span class="sr-only">Read the original on X</span>
     </a>
@@ -359,7 +428,7 @@
       <span class="review-avatar" aria-hidden="true">W<img src="assets/reviews/x-we_satoshis.webp" width="36" height="36" alt="" loading="lazy" decoding="async"><span class="review-source"><svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.488 3.24H4.3l13.31 17.403Z"/></svg></span></span>
       <span class="review-byline"><span class="review-name">wesatoshis</span><span class="review-handle">@we_satoshis</span></span>
      </div>
-     <blockquote>Top up a no-KYC card directly from a WeSatoshis hardware wallet in just a few clicks. …</blockquote>
+     <blockquote>Top up a no-KYC card <mark>directly from a WeSatoshis hardware wallet</mark> in just a few clicks. …</blockquote>
      <span class="review-original">View post</span>
      <span class="sr-only">Read the original on X</span>
     </a>
@@ -370,7 +439,7 @@
       <span class="review-avatar" aria-hidden="true">X<img src="assets/reviews/x-xmrfuel.webp" width="36" height="36" alt="" loading="lazy" decoding="async"><span class="review-source"><svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.488 3.24H4.3l13.31 17.403Z"/></svg></span></span>
       <span class="review-byline"><span class="review-name">xmrfuel</span><span class="review-handle">@xmrfuel</span></span>
      </div>
-     <blockquote>Cash from XMR is the test that matters. Nice to see it working in the wild with Goblin Card. …</blockquote>
+     <blockquote><mark>Cash from XMR</mark> is the test that matters. Nice to see it working in the wild with Goblin Card. …</blockquote>
      <span class="review-original">View post</span>
      <span class="sr-only">Read the original on X</span>
     </a>
@@ -379,7 +448,7 @@
       <span class="review-avatar" aria-hidden="true">NI<img src="assets/reviews/tp-nikky.webp" width="36" height="36" alt="" loading="lazy" decoding="async"><span class="review-source review-source--trustpilot"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M17.227 16.67l2.19 6.742-7.413-5.388 5.223-1.354zM24 9.31h-9.165L12.005.589l-2.84 8.723L0 9.3l7.422 5.397-2.84 8.714 7.422-5.388 4.583-3.326L24 9.311z"/></svg></span></span>
       <span class="review-byline"><span class="review-name">Nikky</span><span class="review-handle">Trustpilot</span></span>
      </div>
-     <blockquote>Excellent technical support, friendly staff.</blockquote>
+     <blockquote><mark>Excellent technical support</mark>, friendly staff.</blockquote>
      <span class="review-original"><time datetime="2026-01-21">Jan 21, 2026</time></span>
      <span class="sr-only">Read the original on Trustpilot</span>
     </a>
@@ -390,7 +459,7 @@
       <span class="review-avatar" aria-hidden="true">N<img src="assets/reviews/x-nikitont.webp" width="36" height="36" alt="" loading="lazy" decoding="async"><span class="review-source"><svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.488 3.24H4.3l13.31 17.403Z"/></svg></span></span>
       <span class="review-byline"><span class="review-name">Nikiton</span><span class="review-handle">@Nikitont</span></span>
      </div>
-     <blockquote>A TIER / strong privacy, with caveats<br>@Goblin_cards • Physical Mastercard • Crypto → everyday payments …</blockquote>
+     <blockquote>A TIER / strong privacy, with caveats<br>@Goblin_cards • Physical Mastercard • <mark>Crypto → everyday payments</mark> …</blockquote>
      <span class="review-original">View post</span>
      <span class="sr-only">Read the original on X</span>
     </a>
@@ -399,7 +468,7 @@
       <span class="review-avatar" aria-hidden="true">PS<span class="review-source review-source--trustpilot"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M17.227 16.67l2.19 6.742-7.413-5.388 5.223-1.354zM24 9.31h-9.165L12.005.589l-2.84 8.723L0 9.3l7.422 5.397-2.84 8.714 7.422-5.388 4.583-3.326L24 9.311z"/></svg></span></span>
       <span class="review-byline"><span class="review-name">Penny Smith</span><span class="review-handle">Trustpilot</span></span>
      </div>
-     <blockquote>Good cards for daily spendings, crypto friendly</blockquote>
+     <blockquote>Good cards <mark>for <span class="review-word-pair review-word-pair--long">daily spendings</span></mark>, crypto friendly</blockquote>
      <span class="review-original"><time datetime="2026-01-21">Jan 21, 2026</time></span>
      <span class="sr-only">Read the original on Trustpilot</span>
     </a>
@@ -408,7 +477,7 @@
       <span class="review-avatar" aria-hidden="true">NI<img src="assets/reviews/tp-nikky.webp" width="36" height="36" alt="" loading="lazy" decoding="async"><span class="review-source review-source--trustpilot"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M17.227 16.67l2.19 6.742-7.413-5.388 5.223-1.354zM24 9.31h-9.165L12.005.589l-2.84 8.723L0 9.3l7.422 5.397-2.84 8.714 7.422-5.388 4.583-3.326L24 9.311z"/></svg></span></span>
       <span class="review-byline"><span class="review-name">Nikky</span><span class="review-handle">Trustpilot</span></span>
      </div>
-     <blockquote>Excellent technical support, friendly staff.</blockquote>
+     <blockquote><mark>Excellent technical support</mark>, friendly staff.</blockquote>
      <span class="review-original"><time datetime="2026-01-21">Jan 21, 2026</time></span>
      <span class="sr-only">Read the original on Trustpilot</span>
     </a>
@@ -419,7 +488,7 @@
       <span class="review-avatar" aria-hidden="true">F<img src="assets/reviews/x-faycytw.webp" width="36" height="36" alt="" loading="lazy" decoding="async"><span class="review-source"><svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.488 3.24H4.3l13.31 17.403Z"/></svg></span></span>
       <span class="review-byline"><span class="review-name">Faycy_crypto</span><span class="review-handle">@Faycytw</span></span>
      </div>
-     <blockquote>@Goblin_cards<br>One of the rare physical crypto cards with very limited onboarding. Often mentioned for ATM cash withdrawals &amp; real-world spending.</blockquote>
+     <blockquote>@Goblin_cards<br>One of the rare physical crypto cards with <mark><span class="review-word-pair">very limited</span> onboarding</mark>. Often mentioned for ATM cash withdrawals &amp; real-world spending.</blockquote>
      <span class="review-original">View post</span>
      <span class="sr-only">Read the original on X</span>
     </a>
@@ -446,14 +515,66 @@
  </div>
 </section>
 <section class="community-invite" id="community" aria-labelledby="community-title">
- <h2 id="community-title">Meet the cardholders.</h2>
+ <h2 id="community-title">Meet the cardholders<span class="heading-period">.</span></h2>
  <p>You’ve read the reviews. Now ask around.</p>
  <a href="https://t.me/otcmx" class="community-invite-link">
   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.5 3.2a.85.85 0 0 0-.9-.12L2.9 10.1c-.87.35-.86.83-.15 1.05l4.55 1.42 10.49-6.53c.5-.31.95-.14.57.2l-8.52 7.7-.33 4.62c.47 0 .68-.21.95-.47l2.24-2.18 4.66 3.45c.86.48 1.47.23 1.69-.81l2.6-14.39c.1-.48.05-.78-.15-.96Z"/></svg>
   Join the Telegram group
  </a>
 </section>
-</main><footer id="contact" class="site-footer"><div class="footer-content"><div class="footer-columns"><div class="footer-brand"><a href="./#home" aria-label="Goblin Cards home"><img src="./assets/section/footer-logo.svg" width="246" height="40" alt="Goblin Cards"></a><p>Your money.<br>Your terms.</p><p>Goblin Physical: No KYC.</p></div><nav class="footer-group" aria-label="card navigation"><h2>CARD</h2><a href="./#how-it-works">How it works</a><a href="./pricing/">Pricing & fees</a><a data-section-destination="order" href="https://app.goblincards.com/order">Get your cards</a><a data-section-destination="dashboard" href="https://app.goblincards.com/profile">Dashboard</a></nav><nav class="footer-group" aria-label="help navigation"><h2>HELP</h2><a href="./faq/">FAQ</a><a data-section-destination="simplex" href="https://smp15.simplex.im/a#_FERaDSXekZhfMrT5RLEw4Sqz9xyVVZjeBatS-NFcZI">SimpleX support</a><a data-section-destination="telegramSupport" href="https://telegram.me/banklessinlatam">Telegram support</a><a href="./contact/">Community & official links</a></nav><nav class="footer-group" aria-label="company navigation"><h2>COMPANY</h2><a href="./about/">About</a><a href="./privacy/">Privacy policy</a><a href="./terms/">Terms of service</a></nav></div><div class="footer-bottom"><p>© 2026 Goblin Solutions LLC</p><div class="footer-channels"><h2>CHANNELS</h2><div><a data-section-destination="telegram" href="https://t.me/bankless_society"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m21 3-3.5 18-6-4.7-3.3 3 .6-5.7L18 6 6.5 12.5 2 11z"/></svg>Telegram</a><a data-section-destination="twitter" href="https://x.com/Goblin_cards"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M3 3h5l13 18h-5L3 3zm0 18 7.5-8M14 11l7-8"/></svg>X (Twitter)</a></div></div></div></div></footer>
-<nav class="stage-navigation" aria-label="Collection stages"><button data-step="0">Hero</button><button data-step="1">Graphite</button><button data-step="2">Acid Green</button><button data-step="3">Silver</button><button data-step="4">Next section</button></nav><dialog id="application"><h2>Get your card</h2><p>Applications are not available in this preview.</p><button class="outline" id="close-dialog">Back to collection</button></dialog>
+</main><footer id="contact" class="site-footer">
+  <div class="footer-content">
+    <div class="footer-columns">
+      <div class="footer-brand">
+        <a href="./" aria-label="Goblin Cards home">
+          <span class="footer-mark" aria-hidden="true"></span>
+        </a>
+        <p>Physical and virtual debit cards funded with crypto.</p>
+        <p class="footer-copyright">© 2026 Goblin Solutions LLC</p>
+      </div>
+      <nav class="footer-navigation" aria-label="Footer navigation">
+        <div class="footer-group">
+          <h2>Product</h2>
+          <ul>
+            <li><a href="./#how-it-works">How it works</a></li>
+            <li><a href="./pricing/">Card fees &amp; limits</a></li>
+            <li><a data-section-destination="order" href="https://app.goblincards.com/order">Get your cards</a></li>
+            <li><a data-section-destination="dashboard" href="https://app.goblincards.com/profile">Card dashboard</a></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="./terms/">Terms of Service</a></li>
+            <li><a href="./privacy/">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2>Support</h2>
+          <ul>
+            <li><a href="./faq/">Card FAQ</a></li>
+            <li><a data-section-destination="simplex" href="https://smp15.simplex.im/a#_FERaDSXekZhfMrT5RLEw4Sqz9xyVVZjeBatS-NFcZI">SimpleX support</a></li>
+            <li><a data-section-destination="telegramSupport" href="https://telegram.me/banklessinlatam">Telegram support</a></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="./about/">About Goblin Cards</a></li>
+            <li><a data-section-destination="telegram" href="https://t.me/bankless_society">Telegram group</a></li>
+            <li><a data-section-destination="twitter" href="https://x.com/Goblin_cards">Goblin Cards on X</a></li>
+            <li><a href="./contact/">Official links</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-disclosures">
+      <p>Goblin Solutions LLC operates Goblin Cards. Goblin Physical is a Mastercard with a balance in Mexican pesos (MXN). Goblin Virtual is a separate Visa card with a balance in US dollars (USD) and supports Apple Pay, Google Pay, and 3D Secure.</p>
+      <p>Goblin Physical does not require identity documents. Goblin Cards processes data needed to operate the service and meet provider requirements. This may include transaction records, crypto wallet addresses used for top-ups, delivery and contact details, and technical information. Goblin Cards does not sell personal data.</p>
+      <p>The card service is available to people aged 18 or older. <a href="./pricing/#restrictions">Country and merchant restrictions</a> apply.</p>
+    </div>
+  </div>
+</footer>
+<nav class="stage-navigation" aria-label="Collection stages"><button data-step="0">Hero</button><button data-step="1">Graphite</button><button data-step="2">Acid Green</button><button data-step="3">Silver</button><button data-step="4">Next section</button></nav><dialog id="application"><h2>Get your card.</h2><p>Applications are not available in this preview.</p><button class="outline" id="close-dialog">Back to collection</button></dialog>
 <script defer src="divider-g.js"></script><script type="module" src="hero-comparison.js"></script><script type="module" src="host.js?v=glass-square"></script><div class="viewport-blur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 </body></html>

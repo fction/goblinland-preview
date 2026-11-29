@@ -12,7 +12,7 @@ if (transfer && 'IntersectionObserver' in window && !reducedMotion.matches) {
     transfer.dataset.transfer = 'received';
   }, {threshold:0.6});
   observer.observe(transfer);
-  // Once the amount settles (or motion is disabled), leave the illustration static.
+  // The credit appears once. The directional loop is handled by CSS.
   const credit = transfer.querySelector('.transfer-credit');
   function finishTransfer() {
     observer.disconnect();

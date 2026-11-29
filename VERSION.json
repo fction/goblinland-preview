@@ -1,7 +1,6 @@
 {
   "version": "R08_11",
   "runtime": "R08_11",
-  "visual": "collection-account-delivery-reviews",
-  "target": "preview",
-  "sourceCommit": "5d13f2e51dbf04014061ed140f9c5972cf3a8233"
+  "visual": "collection-radial-baseline",
+  "target": "preview"
 }

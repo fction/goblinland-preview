@@ -1,5 +1,10 @@
-(() => {
-  const section = document.querySelector('#capabilities');
+(function initTour() {
+  const phoneViewport = matchMedia('(max-width:760px)');
+  if (!phoneViewport.matches) {
+    phoneViewport.addEventListener('change', initTour, {once:true});
+    return;
+  }
+  const section = document.querySelector('#capabilities .capabilities');
   if (!section) return;
   const stage = section.querySelector('.cap-stage');
   const screens = [...section.querySelectorAll('.story-screen')];
@@ -35,6 +40,10 @@
 
   function render() {
     queued = false;
+    if (!phoneViewport.matches) {
+      document.documentElement.removeAttribute('data-account-above-blur');
+      return;
+    }
     section.toggleAttribute('data-pinned',motion.matches);
     toggle.hidden = motion.matches;
     const r = section.getBoundingClientRect();
@@ -83,7 +92,13 @@
   }
   function schedule() { if (!queued) { queued=true; requestAnimationFrame(render); } }
   toggle.addEventListener('click',()=>{manual=(manual+1)%4;render();});
-  addEventListener('scroll',schedule,{passive:true});
+  function watchViewport() {
+    if (phoneViewport.matches) addEventListener('scroll',schedule,{passive:true});
+    else removeEventListener('scroll',schedule);
+    schedule();
+  }
+  phoneViewport.addEventListener('change',watchViewport);
+  watchViewport();
   addEventListener('resize',schedule);
   motion.addEventListener('change',schedule);
   document.fonts.ready.then(schedule);
