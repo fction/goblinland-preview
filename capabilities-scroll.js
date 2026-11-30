@@ -1,11 +1,11 @@
 (function initTour() {
+  const section = document.querySelector('#capabilities:not([hidden]) .capabilities');
+  if (!section) return;
   const phoneViewport = matchMedia('(max-width:760px)');
   if (!phoneViewport.matches) {
     phoneViewport.addEventListener('change', initTour, {once:true});
     return;
   }
-  const section = document.querySelector('#capabilities .capabilities');
-  if (!section) return;
   const stage = section.querySelector('.cap-stage');
   const screens = [...section.querySelectorAll('.story-screen')];
   const groups = screens.map((_, i) => [...section.querySelectorAll('.cap-titles [data-step="' + i + '"]')]);

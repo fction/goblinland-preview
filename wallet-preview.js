@@ -1,6 +1,6 @@
 (() => {
   const demo = document.querySelector('.wallet-demo');
-  if (!demo) return;
+  if (!demo || demo.closest('[hidden]')) return;
   const card = demo.querySelector('#demo-card');
   const asset = demo.querySelector('#demo-asset');
   const history = demo.querySelector('.desk-history');

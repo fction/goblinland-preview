@@ -25,7 +25,10 @@
 .info-page .page-section{padding:clamp(56px,6vw,96px) 0;border-bottom:1px solid var(--page-line)}
 .info-page .page-prose{max-width:62ch}
 .info-page .page-actions{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:24px}
-.info-page .page-link{font-size:16px;line-height:1.5;display:inline-flex;align-items:center;gap:14px;min-height:44px}
+.info-page .page-link{font-size:16px;line-height:1.5;display:inline-flex;align-items:center;gap:.4375em;padding-inline-end:.3125em;min-height:44px}
+/* Center the painted arrow independently of an inline SVG's baseline. */
+.info-page .page-link > span[aria-hidden]{display:inline-flex}
+.info-page .page-link .ui-icon{width:1.125em;height:1.125em}
 .info-page :is(.page-link,p a,.contact-intent a,.directory-rows a,.faq-topics a){color:var(--text-link)}
 .info-page :is(.page-link,p a,.contact-intent a,.directory-rows a,.faq-topics a):is(:hover,:focus-visible){color:var(--text-link-active)}
 .info-page p a{font-weight:500}
@@ -130,6 +133,7 @@
 .info-page .page-question h3{margin:0}
 .info-page .page-question button{display:flex;width:100%;min-height:64px;align-items:center;justify-content:space-between;gap:24px;padding:20px 0;border:0;background:none;text-align:left;font-size:20px;line-height:1.45;letter-spacing:-.01em;font-weight:500}
 .info-page .page-chevron{width:16px;height:16px;flex:0 0 16px;margin-right:4px}
+.info-page .page-chevron .ui-icon{width:1.125em;height:1.125em}
 .info-page .page-answer{padding:0 32px 24px 0}
 .info-page .page-answer[hidden]{display:none}
 .info-page .page-answer p{font-size:18px;line-height:1.65;max-width:58ch}
