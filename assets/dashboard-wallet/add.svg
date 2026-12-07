@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 144">
+<defs><clipPath id="edge"><path d="M46 0H164C198 0 210 12 210 46V98C210 132 198 144 164 144H46C12 144 0 132 0 98V46C0 12 12 0 46 0Z"/></clipPath></defs>
+<path d="M46 0H164C198 0 210 12 210 46V98C210 132 198 144 164 144H46C12 144 0 132 0 98V46C0 12 12 0 46 0Z" fill="none" stroke="#5b5e61" stroke-width="7" clip-path="url(#edge)"/>
+<g color="#c8cacc"><svg x="78" y="45" width="54" height="54" viewBox="0 0 24 24">
+<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g>
+</svg></g>
+</svg>
