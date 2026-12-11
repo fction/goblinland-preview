@@ -169,7 +169,7 @@ body:not(.info-page) #faq .faq-answer p:last-child { margin-bottom: clamp(22px, 
   display:block;
   min-height:0;
   height:auto;
-  z-index:13; /* Keep legal text above the fixed viewport blur. */
+  z-index:13; /* Keep footer links above the fixed viewport blur. */
   padding-block:clamp(52px,7vw,120px);
   padding-inline:max(24px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-right));
   background:#000;
@@ -220,20 +220,7 @@ body:not(.info-page) #faq .faq-answer p:last-child { margin-bottom: clamp(22px, 
   letter-spacing:0;
   color:#c5c5c3;
 }
-#contact .footer-disclosures {
-  display:grid;
-  gap:16px;
-  margin-top:clamp(40px,4vw,60px);
-  color:#969694;
-  font:400 13px/1.5 var(--brand-body);
-}
-#contact .footer-disclosures p { margin:0; }
-#contact .footer-disclosures a {
-  color:var(--caption);
-  text-decoration:underline;
-  text-underline-offset:.18em;
-}
-#contact .footer-group a:hover,#contact .footer-disclosures a:hover { color:var(--brand-accent); }
+#contact .footer-group a:hover { color:var(--brand-accent); }
 #next-section a,#faq a,#faq button,#contact a{transition:color 150ms ease-out,background-color 150ms ease-out,border-color 150ms ease-out}
 #next-section a:focus-visible,#faq a:focus-visible,#faq button:focus-visible,#contact a:focus-visible{outline:2px solid var(--post-accent);outline-offset:5px}
 #faq button:hover{color:var(--post-accent)}

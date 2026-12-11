@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 186" preserveAspectRatio="none">
+  <defs>
+    <!-- The reflection peaks just inside the silhouette and falls off into the glass. -->
+    <radialGradient id="cap-profile" gradientUnits="userSpaceOnUse" cx="93" cy="93" r="93">
+      <stop offset=".96435" stop-color="white" stop-opacity="0"/>
+      <stop offset=".97815" stop-color="white" stop-opacity=".22"/>
+      <stop offset=".98735" stop-color="white" stop-opacity=".76"/>
+      <stop offset=".9931" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity=".82"/>
+    </radialGradient>
+    <linearGradient id="flat-profile" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="white" stop-opacity=".82"/>
+      <stop offset=".00345" stop-color="white"/>
+      <stop offset=".006325" stop-color="white" stop-opacity=".76"/>
+      <stop offset=".010925" stop-color="white" stop-opacity=".22"/>
+      <stop offset=".017825" stop-color="white" stop-opacity="0"/>
+      <stop offset=".982175" stop-color="white" stop-opacity="0"/>
+      <stop offset=".989075" stop-color="white" stop-opacity=".22"/>
+      <stop offset=".993675" stop-color="white" stop-opacity=".76"/>
+      <stop offset=".99655" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity=".82"/>
+    </linearGradient>
+    <path id="cap" d="M93 0a93 93 0 0 0 0 186Z"/>
+    <mask id="bevel" maskUnits="userSpaceOnUse" x="0" y="0" width="870" height="186">
+      <use href="#cap" fill="url(#cap-profile)"/>
+      <rect x="93" width="684" height="186" fill="url(#flat-profile)"/>
+      <use href="#cap" transform="rotate(180 435 93)" fill="url(#cap-profile)"/>
+    </mask>
+    <!-- On a round cap these heights follow the changing angle of the surface. -->
+    <linearGradient id="reflected-light" x2="0" y2="1">
+      <stop stop-color="#383838"/>
+      <stop offset=".07" stop-color="#737373"/>
+      <stop offset=".15" stop-color="#949494"/>
+      <stop offset=".30" stop-color="#767676"/>
+      <stop offset=".50" stop-color="#434343"/>
+      <stop offset=".66" stop-color="#2b2b2b"/>
+      <stop offset=".78" stop-color="#1c1c1c"/>
+      <stop offset=".85" stop-color="#161616"/>
+      <stop offset=".91" stop-color="#1c1c1c"/>
+      <stop offset=".97" stop-color="#2c2c2c"/>
+      <stop offset="1" stop-color="#383838"/>
+    </linearGradient>
+    <linearGradient id="long-edge">
+      <stop stop-color="#383838"/>
+      <stop offset=".12" stop-color="#404040"/>
+      <stop offset=".88" stop-color="#404040"/>
+      <stop offset="1" stop-color="#383838"/>
+    </linearGradient>
+  </defs>
+  <g mask="url(#bevel)">
+    <rect width="94" height="186" fill="url(#reflected-light)"/>
+    <rect x="93" width="684" height="186" fill="url(#long-edge)"/>
+    <rect width="93" height="186" transform="rotate(180 435 93)" fill="url(#reflected-light)"/>
+  </g>
+</svg>

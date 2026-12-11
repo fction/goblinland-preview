@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="460" viewBox="0 0 360 460" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="field" x1="0%" y1="12%" x2="100%" y2="86%">
+      <stop stop-color="#06251D"/><stop offset=".37" stop-color="#086448"/><stop offset=".72" stop-color="#17656A"/><stop offset="1" stop-color="#163959"/>
+    </linearGradient>
+    <radialGradient id="jade" gradientTransform="translate(.33 .40) rotate(24) scale(.73 .63) translate(-.5 -.5)" r=".7">
+      <stop stop-color="#56DCA1" stop-opacity=".66"/><stop offset=".4" stop-color="#56DCA1" stop-opacity=".39"/><stop offset=".78" stop-color="#56DCA1" stop-opacity=".07"/><stop offset="1" stop-color="#56DCA1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="teal" cx=".77" cy=".6" r=".51">
+      <stop stop-color="#249B99" stop-opacity=".72"/><stop offset="1" stop-color="#249B99" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blue" cx=".94" cy=".89" r=".7">
+      <stop stop-color="#163959"/><stop offset=".53" stop-color="#163959" stop-opacity=".6"/><stop offset="1" stop-color="#163959" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="reference-vignette" cx="0" cy="0" r="1" gradientTransform="translate(.5 .5) scale(0.81841 0.62848)">
+      <stop offset="0.58346" stop-color="#060606" stop-opacity="0"/>
+      <stop offset="0.6095" stop-color="#060606" stop-opacity="0.01123"/>
+      <stop offset="0.63553" stop-color="#060606" stop-opacity="0.04297"/>
+      <stop offset="0.66157" stop-color="#060606" stop-opacity="0.09229"/>
+      <stop offset="0.6876" stop-color="#060606" stop-opacity="0.15625"/>
+      <stop offset="0.71363" stop-color="#060606" stop-opacity="0.23193"/>
+      <stop offset="0.73967" stop-color="#060606" stop-opacity="0.31641"/>
+      <stop offset="0.7657" stop-color="#060606" stop-opacity="0.40674"/>
+      <stop offset="0.79173" stop-color="#060606" stop-opacity="0.5"/>
+      <stop offset="0.81777" stop-color="#060606" stop-opacity="0.59326"/>
+      <stop offset="0.8438" stop-color="#060606" stop-opacity="0.68359"/>
+      <stop offset="0.86983" stop-color="#060606" stop-opacity="0.76807"/>
+      <stop offset="0.89587" stop-color="#060606" stop-opacity="0.84375"/>
+      <stop offset="0.9219" stop-color="#060606" stop-opacity="0.90771"/>
+      <stop offset="0.94793" stop-color="#060606" stop-opacity="0.95703"/>
+      <stop offset="0.97397" stop-color="#060606" stop-opacity="0.98877"/>
+      <stop offset="1" stop-color="#060606" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="vignette-strength" x2="1" y2="0">
+      <stop offset=".035" stop-color="white"/>
+      <stop offset=".10" stop-color="white" stop-opacity=".98"/>
+      <stop offset=".20" stop-color="white" stop-opacity=".87"/>
+      <stop offset=".30" stop-color="white" stop-opacity=".71"/>
+      <stop offset=".40" stop-color="white" stop-opacity=".60"/>
+      <stop offset=".50" stop-color="white" stop-opacity=".57"/>
+      <stop offset=".60" stop-color="white" stop-opacity=".60"/>
+      <stop offset=".70" stop-color="white" stop-opacity=".71"/>
+      <stop offset=".80" stop-color="white" stop-opacity=".87"/>
+      <stop offset=".90" stop-color="white" stop-opacity=".98"/>
+      <stop offset=".965" stop-color="white"/>
+    </linearGradient>
+    <mask id="soften-horizontal-edges" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="460">
+      <rect width="360" height="460" fill="url(#vignette-strength)"/>
+    </mask>
+    <radialGradient id="diagonal-feather" cx="0" cy="0" r="1" gradientTransform="translate(.5 .5) scale(0.81841 0.62848)">
+      <stop offset="0.39" stop-color="#060606" stop-opacity="0"/>
+      <stop offset="0.40906" stop-color="#060606" stop-opacity="0.00287"/>
+      <stop offset="0.42813" stop-color="#060606" stop-opacity="0.01123"/>
+      <stop offset="0.44719" stop-color="#060606" stop-opacity="0.02472"/>
+      <stop offset="0.46625" stop-color="#060606" stop-opacity="0.04297"/>
+      <stop offset="0.48531" stop-color="#060606" stop-opacity="0.06561"/>
+      <stop offset="0.50438" stop-color="#060606" stop-opacity="0.09229"/>
+      <stop offset="0.52344" stop-color="#060606" stop-opacity="0.12262"/>
+      <stop offset="0.5425" stop-color="#060606" stop-opacity="0.15625"/>
+      <stop offset="0.56156" stop-color="#060606" stop-opacity="0.19281"/>
+      <stop offset="0.58062" stop-color="#060606" stop-opacity="0.23193"/>
+      <stop offset="0.59969" stop-color="#060606" stop-opacity="0.27002"/>
+      <stop offset="0.61875" stop-color="#060606" stop-opacity="0.30223"/>
+      <stop offset="0.63781" stop-color="#060606" stop-opacity="0.32977"/>
+      <stop offset="0.65687" stop-color="#060606" stop-opacity="0.35358"/>
+      <stop offset="0.67594" stop-color="#060606" stop-opacity="0.37437"/>
+      <stop offset="0.695" stop-color="#060606" stop-opacity="0.39268"/>
+      <stop offset="0.71406" stop-color="#060606" stop-opacity="0.40893"/>
+      <stop offset="0.73313" stop-color="#060606" stop-opacity="0.42345"/>
+      <stop offset="0.75219" stop-color="#060606" stop-opacity="0.43651"/>
+      <stop offset="0.77125" stop-color="#060606" stop-opacity="0.4483"/>
+      <stop offset="0.79031" stop-color="#060606" stop-opacity="0.45901"/>
+      <stop offset="0.80937" stop-color="#060606" stop-opacity="0.46879"/>
+      <stop offset="0.82844" stop-color="#060606" stop-opacity="0.47774"/>
+      <stop offset="0.8475" stop-color="#060606" stop-opacity="0.48596"/>
+      <stop offset="0.86656" stop-color="#060606" stop-opacity="0.49355"/>
+      <stop offset="0.88562" stop-color="#060606" stop-opacity="0.50058"/>
+      <stop offset="0.90469" stop-color="#060606" stop-opacity="0.50709"/>
+      <stop offset="0.92375" stop-color="#060606" stop-opacity="0.51316"/>
+      <stop offset="0.94281" stop-color="#060606" stop-opacity="0.51881"/>
+      <stop offset="0.96188" stop-color="#060606" stop-opacity="0.5241"/>
+      <stop offset="0.98094" stop-color="#060606" stop-opacity="0.52906"/>
+      <stop offset="1" stop-color="#060606" stop-opacity="0.53371"/>
+    </radialGradient>
+    <linearGradient id="corner-span-x">
+      <stop offset=".25" stop-color="white"/>
+      <stop offset=".30" stop-color="white" stop-opacity=".86"/>
+      <stop offset=".36" stop-color="white" stop-opacity=".50"/>
+      <stop offset=".42" stop-color="white" stop-opacity=".14"/>
+      <stop offset=".47" stop-color="white" stop-opacity="0"/>
+      <stop offset=".53" stop-color="white" stop-opacity="0"/>
+      <stop offset=".58" stop-color="white" stop-opacity=".14"/>
+      <stop offset=".64" stop-color="white" stop-opacity=".50"/>
+      <stop offset=".70" stop-color="white" stop-opacity=".86"/>
+      <stop offset=".75" stop-color="white"/>
+    </linearGradient>
+    <linearGradient id="corner-span-y" href="#corner-span-x" x2="0" y2="1"/>
+    <mask id="corners-x"><rect width="360" height="460" fill="url(#corner-span-x)"/></mask>
+    <mask id="corners-y"><rect width="360" height="460" fill="url(#corner-span-y)"/></mask>
+  </defs>
+  <rect width="360" height="460" fill="#060606"/>
+  <g>
+    <rect width="360" height="460" fill="url(#field)"/>
+    <rect width="360" height="460" fill="url(#jade)"/>
+    <rect width="360" height="460" fill="url(#teal)"/>
+    <rect width="360" height="460" fill="url(#blue)"/>
+  </g>
+  <g mask="url(#soften-horizontal-edges)">
+    <rect width="360" height="460" fill="url(#reference-vignette)"/>
+    <g mask="url(#corners-x)">
+      <rect width="360" height="460" fill="url(#diagonal-feather)" mask="url(#corners-y)"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="460" viewBox="0 0 360 460" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="field" x1="0%" y1="12%" x2="100%" y2="86%">
+      <stop stop-color="#06251D"/><stop offset=".37" stop-color="#086448"/><stop offset=".72" stop-color="#17656A"/><stop offset="1" stop-color="#163959"/>
+    </linearGradient>
+    <radialGradient id="jade" gradientTransform="translate(.33 .40) rotate(24) scale(.73 .63) translate(-.5 -.5)" r=".7">
+      <stop stop-color="#56DCA1" stop-opacity=".66"/><stop offset=".4" stop-color="#56DCA1" stop-opacity=".39"/><stop offset=".78" stop-color="#56DCA1" stop-opacity=".07"/><stop offset="1" stop-color="#56DCA1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="teal" cx=".77" cy=".6" r=".51">
+      <stop stop-color="#249B99" stop-opacity=".72"/><stop offset="1" stop-color="#249B99" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blue" cx=".94" cy=".89" r=".7">
+      <stop stop-color="#163959"/><stop offset=".53" stop-color="#163959" stop-opacity=".6"/><stop offset="1" stop-color="#163959" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="corner-x" x2="1" y2="0">
+      <stop offset="0" stop-color="white"/>
+      <stop offset=".03" stop-color="white" stop-opacity=".999"/>
+      <stop offset=".07" stop-color="white" stop-opacity=".989"/>
+      <stop offset=".12" stop-color="white" stop-opacity=".952"/>
+      <stop offset=".20" stop-color="white" stop-opacity=".861"/>
+      <stop offset=".32" stop-color="white" stop-opacity=".72"/>
+      <stop offset=".50" stop-color="white" stop-opacity=".518"/>
+      <stop offset=".66" stop-color="white" stop-opacity=".342"/>
+      <stop offset=".78" stop-color="white" stop-opacity=".208"/>
+      <stop offset=".86" stop-color="white" stop-opacity=".122"/>
+      <stop offset=".92" stop-color="white" stop-opacity=".058"/>
+      <stop offset=".96" stop-color="white" stop-opacity=".019"/>
+      <stop offset=".98" stop-color="white" stop-opacity=".005"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="corner-y" href="#corner-x" x2="0" y2="1"/>
+    <mask id="fade-x" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="180">
+      <rect width="160" height="180" fill="url(#corner-x)"/>
+    </mask>
+    <mask id="fade-y" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="180">
+      <rect width="160" height="180" fill="url(#corner-y)"/>
+    </mask>
+    <g id="corner" mask="url(#fade-x)">
+      <rect width="160" height="180" fill="#060606" mask="url(#fade-y)"/>
+    </g>
+  </defs>
+  <rect width="360" height="460" fill="#060606"/>
+  <g>
+    <rect width="360" height="460" fill="url(#field)"/>
+    <rect width="360" height="460" fill="url(#jade)"/>
+    <rect width="360" height="460" fill="url(#teal)"/>
+    <rect width="360" height="460" fill="url(#blue)"/>
+  </g>
+  <g id="vignette">
+    <use href="#corner"/>
+    <use href="#corner" transform="translate(360 0) scale(-1 1)"/>
+    <use href="#corner" transform="translate(0 460) scale(1 -1)"/>
+    <use href="#corner" transform="translate(360 460) scale(-1 -1)"/>
+  </g>
+</svg>

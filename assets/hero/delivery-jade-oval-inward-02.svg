@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="460" viewBox="0 0 360 460" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="field" x1="0%" y1="12%" x2="100%" y2="86%">
+      <stop stop-color="#06251D"/><stop offset=".37" stop-color="#086448"/><stop offset=".72" stop-color="#17656A"/><stop offset="1" stop-color="#163959"/>
+    </linearGradient>
+    <radialGradient id="jade" gradientTransform="translate(.33 .40) rotate(24) scale(.73 .63) translate(-.5 -.5)" r=".7">
+      <stop stop-color="#56DCA1" stop-opacity=".66"/><stop offset=".4" stop-color="#56DCA1" stop-opacity=".39"/><stop offset=".78" stop-color="#56DCA1" stop-opacity=".07"/><stop offset="1" stop-color="#56DCA1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="teal" cx=".77" cy=".6" r=".51">
+      <stop stop-color="#249B99" stop-opacity=".72"/><stop offset="1" stop-color="#249B99" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blue" cx=".94" cy=".89" r=".7">
+      <stop stop-color="#163959"/><stop offset=".53" stop-color="#163959" stop-opacity=".6"/><stop offset="1" stop-color="#163959" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="oval" cx="0" cy="0" r="1" gradientTransform="translate(.5 .5) scale(.746 .671)">
+      <stop offset="0.28" stop-color="#060606" stop-opacity="0"/>
+      <stop offset="0.395" stop-color="#060606" stop-opacity="0.005"/>
+      <stop offset="0.49" stop-color="#060606" stop-opacity="0.019"/>
+      <stop offset="0.555" stop-color="#060606" stop-opacity="0.039"/>
+      <stop offset="0.62" stop-color="#060606" stop-opacity="0.058"/>
+      <stop offset="0.65" stop-color="#060606" stop-opacity="0.077"/>
+      <stop offset="0.67" stop-color="#060606" stop-opacity="0.095"/>
+      <stop offset="0.687" stop-color="#060606" stop-opacity="0.134"/>
+      <stop offset="0.708" stop-color="#060606" stop-opacity="0.212"/>
+      <stop offset="0.732" stop-color="#060606" stop-opacity="0.323"/>
+      <stop offset="0.765" stop-color="#060606" stop-opacity="0.49"/>
+      <stop offset="0.803" stop-color="#060606" stop-opacity="0.66"/>
+      <stop offset="0.848" stop-color="#060606" stop-opacity="0.811"/>
+      <stop offset="0.9" stop-color="#060606" stop-opacity="0.92"/>
+      <stop offset="0.96" stop-color="#060606" stop-opacity="0.982"/>
+      <stop offset="1" stop-color="#060606" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="360" height="460" fill="#060606"/>
+  <g>
+    <rect width="360" height="460" fill="url(#field)"/>
+    <rect width="360" height="460" fill="url(#jade)"/>
+    <rect width="360" height="460" fill="url(#teal)"/>
+    <rect width="360" height="460" fill="url(#blue)"/>
+  </g>
+  <rect width="360" height="460" fill="url(#oval)"/>
+</svg>

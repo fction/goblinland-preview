@@ -8,4 +8,5 @@
 <symbol id="reissue" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="#00e663" d="M4 8a8.6 8.6 0 0 1 15.8 2.5M17 8l3 3 2.5-3"/><path d="M20 16a8.6 8.6 0 0 1-15.8-2.5M7 16l-3-3-2.5 3"/></g></symbol>
 <symbol id="discard" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a9 9 0 0 1 14 13M3 3l18 18"/><path stroke="#00e663" d="M3.5 9a9 9 0 0 0 11.4 11.5"/></g></symbol>
 <symbol id="tap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a4 4 0 1 1 7-2M10 14l-1-5a1.8 1.8 0 0 1 3.5-.8l1 4 1-.4c2.8-.9 4.7.4 5.3 2.8l.4 1.6c.7 2.9-1.2 5-4 5.6-2.4.6-4.2-.3-5.7-2l-4.2-4.6c-1.3-1.6.8-3.3 2.1-2.1l2.1 2"/></g></symbol>
+  <symbol id="limits" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--wallet-action-stroke, 2)" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-3a9 9 0 0 1 18 0v3"/><path stroke="#00e663" d="M11 17l5-5"/></symbol>
 </svg>

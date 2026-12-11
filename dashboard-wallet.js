@@ -65,15 +65,19 @@ export function createDashboardWallet(content) {
     return frozen.has(selected) ? 'Unfreeze' : 'Freeze';
   }
 
-  function showCard(id, from, tour = false) {
-    selected = id;
-    const card = cardData[id];
-    const currentRows = activity.filter(row => row.digits === card.digits);
-    const spend = currentRows.reduce((sum, row) => {
+  function totalSpent(currentRows, card) {
+    return currentRows.reduce((sum, row) => {
       const billed = card.currency === 'MXN' ? row.mxn : row.amount;
       const value = parseFloat(billed.replace('−','-').replaceAll(',',''));
       return sum + (value < 0 && !row.declined ? -value : 0);
     }, 0);
+  }
+
+  function showCard(id, from, tour = false) {
+    selected = id;
+    const card = cardData[id];
+    const currentRows = activity.filter(row => row.digits === card.digits);
+    const spend = totalSpent(currentRows, card);
     body.innerHTML = `<h3 id="wallet-sheet-title" class="wallet-sheet-title">$${card.balance} <small>${card.currency}</small></h3>
       <p class="wallet-sheet-sub">${card.edition} · ${card.kind} card</p>
       <div class="wallet-card-layout"><div class="wallet-card-visual">
@@ -112,9 +116,44 @@ export function createDashboardWallet(content) {
     closeButton.focus({preventScroll:true});
   }
 
+  function limitRows(id) {
+    const rows = cardData[id].kind === 'Physical'
+      ? [['Per purchase', '$2,500'], ['Daily purchases', '$5,000'], ['Daily ATM withdrawals', '$500']]
+      : [['Tap · per purchase and per day', '$20,000'], ['Online · per purchase and per day', '$200,000']];
+    const card = cardData[id];
+    const spend = totalSpent(activity.filter(row => row.digits === card.digits), card);
+    return '<div><span>Spent in November</span><b>' + spend.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' ' + card.currency + '</b></div>' + rows.map(([label, amount]) => '<div><span>' + label + '</span><b>' + amount + ' USD</b></div>').join('');
+  }
+
+  function showLimits() {
+    const cards = Object.entries(cardData);
+    const options = cards.map(([id, c]) => '<option value="' + id + '">' + c.edition + ' · ' + c.network + ' •• ' + c.digits + '</option>').join('');
+    showPage('Limits', 'Purchase and withdrawal limits by card.',
+      '<label class="wallet-limit-card">Card<select data-wallet-limit-card>' + options +
+      '</select></label><div class="wallet-sheet-mini" data-wallet-limits>' + limitRows(cards[0][0]) + '</div>');
+  }
+
+  function showCodes() {
+    const rows = Object.entries(cardData).filter(([, card]) => card.code).map(([id, card]) =>
+      '<div><span>' + card.network + ' •• ' + card.digits + '<small>' + card.code +
+      '</small></span><button type="button" class="wallet-back wallet-copy" data-copy-card="' + id +
+      '" aria-label="Copy code for card ending in ' + card.digits + '">Copy</button></div>');
+    showPage('Codes', 'Example payment confirmation codes.',
+      rows.length ? '<div class="wallet-sheet-mini">' + rows.join('') +
+      '</div><p role="status" data-copy-status></p>' : '<p>No active codes</p>');
+  }
+
+  body.addEventListener('change', event => {
+    if (event.target.matches('[data-wallet-limit-card]')) {
+      body.querySelector('[data-wallet-limits]').innerHTML = limitRows(event.target.value);
+    }
+  });
+
   function showAccount(view, from) {
     selected = null;
-    if (view === 'report') {
+    if (view === 'limits') showLimits();
+    else if (view === 'codes') showCodes();
+    else if (view === 'report') {
       const lines = Object.values(cardData).map(c => `<div><span>${c.network} •• ${c.digits}</span><b>$${c.balance} ${c.currency}</b></div>`);
       showPage('Balance report', 'Balances by card and billing currency.', '<div class="wallet-sheet-mini">' + lines.join('') + '</div>');
     } else if (view === 'order') {
@@ -127,11 +166,22 @@ export function createDashboardWallet(content) {
     open(from);
   }
 
-  content.addEventListener('click', event => {
+  content.addEventListener('click', async event => {
     const button = event.target.closest('button');
     if (!button || content.inert) return;
     if (button.dataset.walletCard) return showCard(button.dataset.walletCard, button);
     if (button.dataset.walletView) return showAccount(button.dataset.walletView, button);
+    if (button.dataset.copyCard) {
+      const card = cardData[button.dataset.copyCard];
+      const status = body.querySelector('[data-copy-status]');
+      try {
+        await navigator.clipboard.writeText(card.code);
+        status.textContent = 'Copied code for •• ' + card.digits;
+      } catch {
+        status.textContent = 'Copy unavailable. Select the code to copy it manually.';
+      }
+      return;
+    }
     if (button === closeButton) return close();
     const action = button.dataset.walletAction;
     if (!action || !selected) return;

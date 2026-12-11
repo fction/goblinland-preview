@@ -1,9 +1,25 @@
-.ip-content { position:relative; }
+.ip-content {
+  position:relative;
+  --wallet-panel:#1c1d20;
+  --wallet-action-font:var(--ip-font,Inter,"Segoe UI",Arial,sans-serif);
+  --wallet-action-weight:600;
+}
 .wallet-overview, .wallet-sheet {
-  --wallet-ink:#f3f4f4; --wallet-muted:#a4a6aa; --wallet-panel:#1c1d20;
+  --wallet-ink:#f3f4f4; --wallet-muted:#a4a6aa;
   color:var(--wallet-ink); text-align:left; font-variant-numeric:tabular-nums;
 }
 .wallet-overview { flex:none; }
+.ip-heading-action {
+  appearance:none; border:0; margin:0; padding:0; color:inherit; opacity:1;
+  position:relative; background:transparent;
+}
+/* Follow the opposing highlights on the rounded ends of dock-rim.svg. */
+.ip-heading-action::before {
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:conic-gradient(#383838, #1c1c1c 44deg, #434343 90deg, #949494 135deg, #383838 180deg,
+    #1c1c1c 224deg, #434343 270deg, #949494 315deg, #383838);
+  mask:radial-gradient(closest-side, transparent calc(100% - 1px), #000 calc(100% - .4px));
+}
 .wallet-overview button, .wallet-sheet button {
   appearance:none; border:0; margin:0; padding:0; color:inherit; font:inherit;
   cursor:pointer; pointer-events:auto; -webkit-tap-highlight-color:transparent;
@@ -11,6 +27,20 @@
 .wallet-overview button:focus-visible, .wallet-sheet :is(button,a):focus-visible {
   outline:2px solid #77ffab; outline-offset:-2px;
 }
+.ip-content .ip-activity {
+  --tx-primary-size:calc(4.08 * var(--tx-unit));
+  position:relative; background:var(--wallet-panel);
+}
+:where(.ip-nav > button), .wallet-history-open {
+  appearance:none; padding:0; margin:0; border:0; background:transparent;
+  font:inherit; cursor:pointer; pointer-events:auto;
+}
+.wallet-history-open { position:absolute; inset:0; z-index:1; border-radius:inherit; }
+.ip-nav > button:focus-visible, .wallet-history-open:focus-visible { outline:2px solid #77ffab; outline-offset:-2px; }
+.wallet-limit-card { display:grid; gap:.5em; margin-top:1em; }
+.wallet-limit-card select { padding:.5em; color:inherit; background:var(--wallet-panel); font:inherit; }
+.wallet-sheet .wallet-copy { margin:0; }
+.wallet-sheet:has([data-copy-status]) small { user-select:text; }
 .wallet-balance { display:grid; justify-items:start; gap:.62em; line-height:1.25; }
 .wallet-balance > span { font-weight:500; }
 .wallet-balance strong { font-size:3.54em; line-height:1.05; font-weight:650; letter-spacing:-.045em; }
@@ -108,61 +138,196 @@
     display:flex; align-items:center; gap:.65em; flex:0 0 var(--wallet-header); background:#000;
   }
   .ip-heading strong { margin-inline-end:auto; font-size:1.4em; letter-spacing:-.035em; }
-  .ip-heading-action { display:grid; place-items:center; width:2.55em; aspect-ratio:1; border-radius:50%; background:#171819; }
+  .ip-heading-action { display:grid; place-items:center; width:2.55em; aspect-ratio:1; border-radius:50%; font-size:inherit; }
   .ip-content .ip-heading-action svg { width:1.45em; height:1.45em; }
   .wallet-overview { padding:.5em 0 .4em; }
   .wallet-rail { width:min(46em,96%); margin:1.25em 0 1em; }
   .wallet-overview .wallet-tiles { grid-template-columns:repeat(4,minmax(0,1fr)); }
   .wallet-overview .wallet-tiles > button { min-height:3em; }
-  .ip-tx-name small,.ip-tx-date small { margin-top:.28em; }
+  /* The laptop artwork has a wide, shallow activity panel. */
+  .ip-activity { --tx-unit:.31cqw; }
+  .ip-tx-toolbar strong { font-size:calc(5 * var(--tx-unit)); letter-spacing:-.035em; }
+  .ip-tx-search { font-size:calc(4.8 * var(--tx-unit)); }
   .ip-content .wallet-layer { top:calc(var(--wallet-header) + .66em); }
+  /* Keep the laptop fade behind the overview so all four rows stay readable. */
+  .dashboard-art:has(.wallet-layer[hidden]) { mask-image:none; }
+  .dashboard-art:has(.wallet-layer[hidden]) > picture { display:block; mask-image:var(--dashboard-art-fade); }
   .dashboard-art:has(.wallet-layer:not([hidden])) { mask-image:linear-gradient(#000 0% 86%,transparent 92%); }
 }
 @media (max-width:700px) {
-  .ip-content { --wallet-inset:5.25cqw; }
-  .ip-content .ip-heading { padding-inline:var(--wallet-inset); }
-  .ip-content .ip-activity { margin-inline:var(--wallet-inset); }
-  .wallet-overview, .wallet-sheet { font-size:3.85cqw; line-height:1.24; }
-  .wallet-overview { padding:1.25em var(--wallet-inset) .25em; }
-  .wallet-balance { row-gap:.82em; }
-  .wallet-equivalent { margin-block-start:.16em; }
-  .wallet-rail {
-    --wallet-card-width:100%; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr);
-    column-gap:3cqw; margin-block:8.75cqw 7.6cqw;
+  .ip-content {
+    --wallet-action-weight:500;
+    --wallet-space:calc(100cqw / 70);
+    --wallet-gap:calc(2 * var(--wallet-space));
+    --wallet-inset:calc(4 * var(--wallet-space));
+    /* The artwork covers slightly more of the display on its left side. */
+    --wallet-display-px:calc(100cqw / 390);
+    --wallet-edge:calc(20 * var(--wallet-display-px));
+    --wallet-edge-start:calc(var(--wallet-edge) + .3cqw);
+    --wallet-action-end:calc(21.25 * var(--wallet-display-px));
+    --wallet-action-width:calc((100cqw - var(--wallet-edge-start) - var(--wallet-action-end) - 2 * var(--wallet-edge)) / 3);
+    --wallet-row-width:calc(100cqw - 2 * var(--wallet-inset));
+    /* Optical margins include the painted card edge and the baseline of the heading. */
+    /* Move space from above the actions into the three transaction gaps. */
+    --wallet-panel-growth:calc(12 * var(--wallet-display-px));
+    --wallet-section-gap:calc(49 * var(--wallet-display-px) - var(--wallet-panel-growth));
+    --wallet-balance-inset:calc(31.5 * var(--wallet-display-px));
+    --wallet-balance-gap:calc(3 * var(--wallet-space));
   }
-  .wallet-rail button { min-height:44px; }
-  .ip-tx-name, .ip-amount > b, .wallet-transactions > div > :is(span,b) {
-    font-size:max(12px,4.3cqw); line-height:calc(16 / 12); font-weight:600;
+  .ip-content .ip-heading {
+    transform:translateY(calc(.5 * var(--wallet-display-px)));
+    height:calc(var(--wallet-space) + 9.6cqw); padding:var(--wallet-space) var(--wallet-edge) 0 var(--wallet-edge-start);
+  }
+  .wallet-overview, .wallet-sheet { font-size:3.85cqw; line-height:1.24; }
+  .wallet-overview { display:contents; }
+  .ip-content .ip-home { height:calc(var(--wallet-edge) + .15 * var(--wallet-space) + var(--wallet-display-px)); }
+  .wallet-overview > :is(.wallet-balance,.wallet-rail,.wallet-tiles),
+  .ip-content .ip-activity, .ip-content .ip-dock {
+    flex:none; margin:var(--wallet-section-gap) var(--wallet-edge) 0 var(--wallet-edge-start);
+  }
+  .wallet-overview > .wallet-balance { margin-block-start:var(--wallet-balance-inset); }
+  .wallet-overview > :is(.wallet-rail,.wallet-tiles) {
+    transform:translateX(calc(.5 * var(--wallet-display-px)));
+  }
+  .wallet-overview > .wallet-rail {
+    margin-block-start:calc(39.5 * var(--wallet-display-px));
+    margin-inline-end:var(--wallet-edge);
+  }
+  .ip-content .ip-activity {
+    flex:1 1 auto; margin-block-start:calc(20.5 * var(--wallet-display-px));
+    position:relative; inset-block-start:calc(.5 * var(--wallet-display-px));
+  }
+  .ip-content .ip-dock { margin-block-start:calc(15.5 * var(--wallet-display-px)); }
+  .ip-content .ip-nav {
+    aspect-ratio:auto; height:calc(var(--wallet-row-width) * 186 / 870);
+    padding-inline:calc(1.26cqw + var(--wallet-inset) - var(--wallet-edge-start))
+      calc(1.26cqw + var(--wallet-inset) - var(--wallet-edge));
+    --wallet-nav-center-x:-.5814cqw;
+  }
+  /* Align the painted icon edges horizontally and against the tops of the labels. */
+  .ip-content .ip-nav > .ip-nav-current { --wallet-nav-icon-y:.057cqw; }
+  .ip-content .ip-nav > [data-wallet-view="codes"] {
+    --wallet-nav-offset:-.75cqw;
+    --wallet-nav-icon-y:.244cqw;
+  }
+  .ip-content .ip-nav > .ip-nav-notifications {
+    --wallet-nav-offset:-.537cqw;
+    --wallet-nav-icon-y:-.123cqw;
+  }
+  .ip-content .ip-nav > [data-phone-target="security"] { --wallet-nav-icon-y:-.184cqw; }
+  .ip-content .ip-nav > :is(button,span) {
+    --wallet-nav-content-x:calc(var(--wallet-nav-center-x) + var(--wallet-nav-offset,0px));
+  }
+  .ip-content .ip-nav > :is(button,span) > svg {
+    translate:var(--wallet-nav-content-x) var(--wallet-nav-icon-y,0px);
+  }
+  .ip-content .ip-nav .ip-nav-label { translate:var(--wallet-nav-content-x) 0; }
+  .wallet-balance { row-gap:var(--wallet-balance-gap); }
+  .wallet-balance > span { font-size:4.2cqw; }
+  .wallet-equivalent { margin:0; }
+  /* Measure the two balance gaps from the capital letters. Reserve ink
+     outside that box for the currency sign and the comma in the amount. */
+  @supports (text-box:trim-both cap alphabetic) {
+    .ip-heading strong, .wallet-balance > * { text-box:trim-both cap alphabetic; }
+    .wallet-balance > span:first-child { translate:0 calc(-.5 * var(--wallet-display-px)); }
+    .ip-content .ip-heading {
+      font-size:7.2cqw;
+      margin-block-end:calc((1cap - 9.6cqw) / 2 + .4 * var(--wallet-space));
+    }
+    .wallet-balance strong {
+      margin-block:calc(.07em + .5 * var(--wallet-display-px)) calc(.15em + 1.5 * var(--wallet-display-px));
+      transform:translateY(.013em);
+    }
+    .wallet-balance .wallet-equivalent { margin-block-end:.14em; }
+    /* Align the card edge to the visible bottom of the MXN glyphs. */
+    .wallet-overview > .wallet-rail {
+      translate:0 calc(.125 * var(--wallet-space) - .5 * var(--wallet-display-px));
+    }
+    .ip-content .ip-activity {
+      translate:0 calc(.125 * var(--wallet-space) - .25 * var(--wallet-display-px));
+    }
+    .wallet-overview > .wallet-tiles { translate:0 calc(.125 * var(--wallet-space) + .5 * var(--wallet-display-px)); }
+    .ip-content .ip-dock { translate:0 calc(.125 * var(--wallet-space)); }
+  }
+  .wallet-rail {
+    --wallet-card-width:100%; display:grid; grid-auto-flow:column;
+    grid-auto-columns:minmax(0,1fr); column-gap:calc(12 * var(--wallet-display-px));
+  }
+  .wallet-rail button { position:relative; }
+  /* Keep the 44px hit area independent of the visible card edges. */
+  .wallet-rail button::after {
+    content:""; position:absolute; inset-inline:0; top:50%;
+    height:max(100%,44px); transform:translateY(-50%);
+  }
+  .ip-content .ip-activity {
+    --tx-unit:1cqw;
+    padding:calc(3 * var(--wallet-space) - 1.5 * var(--wallet-display-px)) calc(var(--wallet-gap) + var(--wallet-inset) - var(--wallet-edge))
+      calc(var(--wallet-gap) + 8 * var(--wallet-display-px)) calc(var(--wallet-gap) + var(--wallet-inset) - var(--wallet-edge-start));
+    row-gap:calc(3 * var(--wallet-space));
+  }
+  .ip-content .ip-tx-toolbar { padding-top:0; }
+  .ip-content .ip-tx-toolbar strong { translate:0 calc(.5 * var(--wallet-display-px)); }
+  .ip-content .ip-tx-search { translate:calc(-3.5 * var(--wallet-display-px)) 0; }
+  .ip-content .ip-activity ul {
+    /* Share the extra bottom inset across the three visible row gaps. */
+    --tx-tighten:calc((.5 + 5 / 3) * var(--wallet-display-px));
+    translate:0 calc(.5 * var(--wallet-display-px));
+    flex:none; max-height:none; row-gap:calc(var(--tx-step) - var(--tx-row-height) + var(--wallet-panel-growth) / 3);
+    margin-block-end:calc(-3 * var(--tx-tighten));
+    padding-inline:calc(1.16 * var(--tx-unit) + var(--wallet-display-px)) calc(1.16 * var(--tx-unit) - .5 * var(--wallet-display-px));
+  }
+  .ip-activity li:nth-child(2) { translate:0 calc(-1 * var(--tx-tighten)); }
+  .ip-activity li:nth-child(3) { translate:0 calc(-2 * var(--tx-tighten)); }
+  .ip-activity li:nth-child(4) { translate:0 calc(-3 * var(--tx-tighten)); }
+  /* Align the lower line by its visible edge at the mobile reference size. */
+  .ip-activity li:has(> .ip-amount.declined) :is(.ip-tx-name,.ip-amount) > small {
+    translate:0 calc(.36 * var(--tx-unit));
+  }
+  .ip-activity li:not(:has(> .ip-amount.declined)) .ip-network-slot > img[alt="Mastercard"] {
+    translate:0 calc(.24 * var(--tx-unit));
+  }
+  .wallet-transactions > div > :is(span,b) {
+    font-size:max(12px,4.3cqw); line-height:calc(16 / 12);
     letter-spacing:-.025em; font-variant-numeric:tabular-nums;
   }
-  .ip-tx-name small, .wallet-transactions > div > span > small {
-    font-size:max(11px,3.94cqw); line-height:calc(14 / 11); font-weight:400;
-    letter-spacing:-.012em; font-variant-numeric:tabular-nums;
+  .wallet-transactions small {
+    font-size:8px; line-height:1.4; font-variant-numeric:tabular-nums;
   }
-  .ip-tx-name, .wallet-transactions > div > span { flex:1; min-width:0; }
-  .ip-tx-name, .ip-tx-name small > span,
+  .wallet-transactions > div > span > small {
+    font-weight:400; letter-spacing:-.012em;
+  }
+  .wallet-transactions > div > span { flex:1; min-width:0; font-weight:600; }
   .wallet-transactions > div > span, .wallet-transactions > div > span > small {
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
-  .ip-amount, .wallet-transactions > div > b { flex:none; font-family:"Mockup SF UI",var(--ip-font); }
-  .ip-amount small, .wallet-transactions b small {
-    font-size:max(10px,3.58cqw); line-height:1.4; font-weight:200;
-    letter-spacing:normal; font-variant-numeric:tabular-nums;
+  .wallet-transactions > div > b { flex:none; font-family:"Mockup SF UI",var(--ip-font); font-weight:500; }
+  .wallet-transactions b small { font-weight:inherit; }
+  .wallet-transactions b small {
+    letter-spacing:normal;
   }
   .wallet-transactions small { margin-top:1.49cqw; }
-  .ip-tx-name small { margin-top:.95cqw; }
-  .ip-amount { gap:.4em; }
-  /* The three-action row measures 250 units across: 3 × 74 with two 14-unit gaps. */
-  .wallet-overview .wallet-tiles { column-gap:5.6%; }
+  .wallet-overview .wallet-tiles {
+    margin-inline-end:var(--wallet-action-end);
+    column-gap:var(--wallet-edge);
+  }
   .wallet-overview .wallet-tiles > button {
-    aspect-ratio:74 / 56; flex-direction:column; justify-content:flex-start;
-    padding-top:1.08em; gap:.4em; border-radius:27% / 33.5%;
+    aspect-ratio:74 / 56; flex-direction:column; justify-content:center;
+    padding-block:0; gap:.4em; border-radius:27% / 33.5%;
+  }
+  .ip-content .ip-activity {
+    border-radius:calc(.27 * var(--wallet-action-width)) / calc(.335 * 56 / 74 * var(--wallet-action-width));
   }
   @supports (corner-shape:superellipse(1.54)) {
-    .wallet-overview .wallet-tiles > button { border-radius:35.4% / 47%; corner-shape:superellipse(1.54); }
+    .wallet-overview .wallet-tiles > button { border-radius:35.4% / 47%; }
+    .ip-content .ip-activity {
+      border-radius:calc(.354 * var(--wallet-action-width)) / calc(.47 * 56 / 74 * var(--wallet-action-width));
+    }
+    .wallet-overview .wallet-tiles > button, .ip-content .ip-activity {
+      corner-shape:superellipse(1.54);
+    }
   }
   .wallet-overview .wallet-tiles svg { width:1.68em; height:1.68em; --wallet-action-stroke:2.4; }
-  .wallet-overview .wallet-tiles > button > span { font-size:.92em; font-weight:500; }
+  .wallet-overview .wallet-tiles > button > span { font-size:.92em; }
   .wallet-overview [data-wallet-view="security"] { display:none; }
   .wallet-layer { top:13cqw; }
   .wallet-sheet { scrollbar-width:none; border-radius:7.2cqw 7.2cqw 0 0; }
@@ -177,7 +342,110 @@
   .wallet-setting { padding-top:1.1em; }
   .ip-content:has(.wallet-layer:not([hidden])) .ip-home { z-index:3; position:absolute; bottom:0; width:100%; height:4cqw; pointer-events:none; }
 }
+/* Shared Plata transaction list, scaled to each dashboard mockup. */
+.ip-activity ul {
+  --tx-row-height:calc(8.9 * var(--tx-unit));
+  --tx-step:calc(13.4 * var(--tx-unit));
+  flex:1 1 0px; min-height:0; display:grid;
+  grid-template-columns:auto minmax(0,1fr) max-content;
+  grid-auto-rows:max-content; column-gap:0; align-content:space-between;
+  margin:0; list-style:none; overflow:clip;
+  padding-inline:calc(1.16 * var(--tx-unit));
+  /* Reserve space for four rows at their common pitch. */
+  row-gap:0; max-height:calc(var(--tx-row-height) + 3 * var(--tx-step));
+}
+@supports (height:round(nearest,1px,1px)) {
+  .ip-activity ul { --tx-step:round(nearest,13.4 * var(--tx-unit),1px); }
+}
+.ip-activity li:nth-child(n+5) { display:none; }
+.ip-activity li {
+  display:grid; grid-column:1 / -1; grid-template-columns:subgrid;
+  grid-template-rows:minmax(calc(8.9 * var(--tx-unit)),auto); column-gap:0; align-items:center;
+}
+.ip-tx-name { margin-inline:calc(2.67 * var(--tx-unit)) calc(3.56 * var(--tx-unit)); overflow:visible; }
+.ip-tx-icon { width:calc(8.9 * var(--tx-unit)); height:calc(8.9 * var(--tx-unit)); }
+.ip-content .ip-tx-icon svg { width:67%; height:67%; }
+.ip-tx-name, .ip-amount {
+  display:grid; align-self:stretch; align-items:center; row-gap:0;
+  grid-template-rows:minmax(max-content,1fr) minmax(calc(3.9 * var(--tx-unit)),auto);
+  font:400 calc(3.77 * var(--tx-unit))/1.12 -apple-system,BlinkMacSystemFont,system-ui,sans-serif; letter-spacing:normal;
+  font-variant-numeric:tabular-nums;
+}
+.ip-tx-name > span {
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.ip-amount > b { font:inherit; font-size:var(--tx-primary-size); }
+.ip-amount { justify-self:stretch; margin-inline-start:0; }
+.wallet-overview .wallet-tiles > button > span, .ip-tx-name > span, .ip-amount > b {
+  font-family:var(--wallet-action-font); font-weight:var(--wallet-action-weight);
+}
+.ip-tx-name small, .ip-amount small {
+  font-size:calc(3.06 * var(--tx-unit)); color:#b5b5ba; line-height:1.12; letter-spacing:normal;
+}
+.ip-tx-name small, .ip-amount small, .wallet-transactions > div small {
+  font-family:"Mockup SF UI",-apple-system,BlinkMacSystemFont,system-ui,sans-serif; font-weight:500;
+}
+.ip-tx-name small {
+  --network-mark-height:calc(3.25 * var(--tx-unit));
+  display:flex; align-items:center; margin:0; height:auto; min-height:var(--network-mark-height); overflow:visible; gap:calc(.9 * var(--tx-unit));
+}
+.ip-tx-mask { display:inline-block; transform:translateY(-.055em); }
+@supports (text-box:trim-both cap alphabetic) {
+  .ip-tx-name > span, .ip-amount > b, .ip-tx-name small > span, .ip-amount small {
+    text-box:trim-both cap alphabetic;
+  }
+  /* Preserve room for the full ink height of both text lines. */
+  .ip-tx-name > span, .ip-tx-name small > span { padding-block:.16em; margin-block:-.16em; }
+}
+.ip-tx-date, .ip-tx-category { display:none; }
+.ip-network-slot {
+  display:flex; align-items:center; flex:none; height:var(--network-mark-height);
+  margin-inline-start:calc(.2 * var(--tx-unit)); /* Align the ink with the title's sidebearing. */
+}
+.ip-tx-name .ip-network-slot > img {
+  --ink-height:calc(2.15 * var(--tx-unit));
+  display:block; width:auto; height:var(--ink-height);
+  height:round(nearest,var(--ink-height),1px);
+}
+.ip-network-slot img[alt="Mastercard"] {
+  /* Circular outlines need optical overshoot beside the flat Visa letters. */
+  --ink-height:calc(2.5 * var(--tx-unit));
+}
+
 @media (prefers-reduced-motion:no-preference) {
   .wallet-layer:not([data-tour]) .wallet-sheet { animation:wallet-slide-in .3s cubic-bezier(.22,.78,.27,1) both; }
   @keyframes wallet-slide-in { from { transform:translateY(100%); } to { transform:translateY(0); } }
+}
+
+/* The mobile artwork shares the existing SVG viewport and hit area. */
+.ip-icon-mobile { display:none; }
+@media (max-width:700px) {
+  .ip-icon-desktop { display:none; }
+  .ip-icon-mobile { display:inline; }
+  .ip-tx-name > span { font-size:var(--tx-primary-size); }
+  .ip-amount > b { translate:calc(-.12 * var(--tx-unit)) 0; }
+  .ip-content .ip-tx-icon.deposit {
+    /* Keep the original proportions of lift toward white and fall toward black. */
+    --deposit-highlight:oklch(84.8205% 0.202618 146.4997);
+    --deposit-midpoint:oklch(82.04% 0.248549 146.3022);
+    --deposit-shade:oklch(66.4654% 0.201375 146.3);
+    background-color:#00ec52;
+    background-image:linear-gradient(180deg in srgb, var(--deposit-highlight), var(--deposit-midpoint) 50%, var(--deposit-shade));
+    color:#fff;
+  }
+  .ip-content .ip-tx-icon.deposit svg { filter:drop-shadow(0 .4px 1.1px rgb(0 42 15 / 24%)); }
+  .ip-content .ip-tx-icon.declined {
+    background-color:#ff3e4b;
+    background-image:linear-gradient(180deg in srgb, #ff7779, #ff3e4b 50%, #d61935);
+    color:var(--wallet-panel);
+  }
+  .ip-content .ip-tx-icon:not(.deposit,.declined) {
+    background-image:linear-gradient(180deg in srgb, #595b62, #36373c 50%, #24252a);
+    color:#fff;
+  }
+  .ip-content .ip-tx-icon svg {
+    /* Each symbol includes its own clear space around the ink. */
+    width:100%;
+    height:100%;
+  }
 }

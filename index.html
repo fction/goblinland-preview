@@ -339,8 +339,12 @@
   <div class="ip-display"><div class="ip-content" inert>
    <img class="ip-status" src="assets/hero/order-iphone-status.png?v=silver-aligned" width="1320" height="186" alt="" loading="lazy" decoding="async">
    <div class="ip-heading"><strong>Dashboard</strong>
-    <span class="ip-heading-action" role="img" aria-label="Add a card"><svg aria-hidden="true"><use href="assets/section/iphone/glyphs.svg#order-card"/></svg></span>
-    <span class="ip-heading-action" role="img" aria-label="Notifications"><svg aria-hidden="true"><use href="assets/section/iphone/glyphs.svg#notifications"/></svg></span>
+    <button class="ip-heading-action" type="button" aria-label="FAQ" disabled>
+     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="ip-icon-desktop"><path d="M7.75 8a4.25 4.25 0 0 1 8.5 0c0 3.6-4.25 3.75-4.25 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="19" r="1.25" fill="currentColor"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#faq"/></svg>
+    </button>
+    <button class="ip-heading-action" type="button" aria-label="Log out" disabled>
+     <svg viewBox="0 0 24 24" aria-hidden="true"><g class="ip-icon-desktop"><use href="assets/section/iphone/glyphs.svg#logout"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#logout"/></svg>
+    </button>
    </div>
    <div class="wallet-overview">
     <div class="wallet-balance"><span>Total balance</span><strong>$3,153.01 <small>USD</small></strong><span class="wallet-equivalent">≈ $62,010.31 MXN</span></div>
@@ -351,56 +355,56 @@
      <button type="button" data-wallet-view="order" aria-label="Order a new card" aria-haspopup="dialog"><img src="assets/dashboard-wallet/add.svg" width="210" height="144" alt=""></button>
     </div>
     <div class="wallet-tiles" role="group" aria-label="Account actions">
-     <button type="button" data-wallet-view="top-up" aria-haspopup="dialog"><svg aria-hidden="true"><use href="assets/dashboard-wallet/symbols.svg#top-up"/></svg><span>Top-up</span></button>
-     <button type="button" data-wallet-view="transactions" aria-haspopup="dialog"><svg aria-hidden="true"><use href="assets/dashboard-wallet/symbols.svg#transactions"/></svg><span>Transactions</span></button>
-     <button type="button" data-wallet-view="report" aria-haspopup="dialog"><svg aria-hidden="true"><use href="assets/dashboard-wallet/symbols.svg#report"/></svg><span>Report</span></button>
+     <button type="button" data-wallet-view="top-up" aria-haspopup="dialog"><svg aria-hidden="true"><g class="ip-icon-desktop"><use href="assets/dashboard-wallet/symbols.svg#top-up"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#top-up"/></svg><span>Top-up</span></button>
+     <button type="button" data-wallet-view="limits" aria-haspopup="dialog"><svg aria-hidden="true"><g class="ip-icon-desktop"><use href="assets/dashboard-wallet/symbols.svg#limits"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#limits"/></svg><span>Limits</span></button>
+     <button type="button" data-wallet-view="report" aria-haspopup="dialog"><svg aria-hidden="true"><g class="ip-icon-desktop"><use href="assets/dashboard-wallet/symbols.svg#report"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#report"/></svg><span>Report</span></button>
      <button type="button" data-wallet-view="security" aria-haspopup="dialog"><svg aria-hidden="true"><use href="assets/section/iphone/glyphs.svg#security"/></svg><span>Security</span></button>
     </div>
    </div>
    <div class="ip-activity">
+    <button class="wallet-history-open" type="button" data-wallet-view="transactions" aria-label="Open transaction history" aria-haspopup="dialog"></button>
     <div class="ip-tx-toolbar"><strong>Transactions</strong>
-     <span class="ip-tx-filters">Filters<svg aria-hidden="true"><use href="assets/section/iphone/glyphs.svg#chevron"/></svg></span>
-     <svg class="ip-tx-search" role="img" aria-label="Search transactions"><use href="assets/section/iphone/glyphs.svg#search"/></svg>
+     <svg class="ip-tx-search" role="img" aria-label="Search transactions"><g class="ip-icon-desktop"><use href="assets/section/iphone/glyphs.svg#search"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#search"/></svg>
     </div>
     <ul>
      <li data-phone-target="deposit">
-      <span class="ip-tx-icon deposit" aria-hidden="true"><svg aria-hidden="true"><use href="assets/section/iphone/glyphs.svg#top-up"/></svg></span>
-      <span class="ip-tx-name">USDC DEPOSIT<small><img class="ip-network-mark" loading="lazy" src="assets/section/iphone/visa-mark.svg" alt="Visa"><span>•• 6428 · Top-up</span></small></span><time class="ip-tx-date" datetime="2026-11-29">Nov 29, 2026<small>12:41 PM</small></time>
+      <span class="ip-tx-icon deposit" aria-hidden="true"><svg aria-hidden="true"><g class="ip-icon-desktop"><use href="assets/section/iphone/glyphs.svg#arrow-down"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#deposit"/></svg></span>
+      <span class="ip-tx-name"><span>USDC DEPOSIT</span><small><picture class="ip-network-slot"><img src="assets/section/iphone/visa-mark.svg" alt="Visa"></picture><span><span class="ip-tx-mask">••</span> 6428<span class="ip-tx-category"> · Top-up</span></span></small></span><time class="ip-tx-date" datetime="2026-11-29">Nov 29, 2026<small>12:41 PM</small></time>
       <span class="ip-amount deposit"><b>+250.00 USD</b><small>+4,916.76 MXN</small></span>
      </li>
      <li>
-      <span class="ip-tx-icon" aria-hidden="true"><svg aria-hidden="true"><use href="assets/section/iphone/glyphs.svg#coffee"/></svg></span>
-      <span class="ip-tx-name">PANADERIA ROSETTA<small><img class="ip-network-mark" loading="lazy" src="assets/section/iphone/mastercard-mark.svg" alt="Mastercard"><span>•• 3710 · Cafés</span></small></span><time class="ip-tx-date" datetime="2026-11-29">Nov 29, 2026<small>10:07 AM</small></time>
+      <span class="ip-tx-icon" aria-hidden="true"><svg aria-hidden="true"><g class="ip-icon-desktop"><use href="assets/section/iphone/glyphs.svg#arrow-up"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#withdrawal"/></svg></span>
+      <span class="ip-tx-name"><span>PANADERIA ROSETTA</span><small><picture class="ip-network-slot"><img src="assets/section/iphone/mastercard-mark.svg" alt="Mastercard"></picture><span><span class="ip-tx-mask">••</span> 3710<span class="ip-tx-category"> · Cafés</span></span></small></span><time class="ip-tx-date" datetime="2026-11-29">Nov 29, 2026<small>10:07 AM</small></time>
       <span class="ip-amount"><b>−9.16 USD</b><small>−180.15 MXN</small></span>
      </li>
      <li>
-      <span class="ip-tx-icon" aria-hidden="true"><svg aria-hidden="true"><use href="assets/section/iphone/glyphs.svg#ride"/></svg></span>
-      <span class="ip-tx-name">UBER *TRIP<small><img class="ip-network-mark" loading="lazy" src="assets/section/iphone/visa-mark.svg" alt="Visa"><span>•• 9016 · Taxi services</span></small></span><time class="ip-tx-date" datetime="2026-11-29">Nov 29, 2026<small>8:16 AM</small></time>
+      <span class="ip-tx-icon" aria-hidden="true"><svg aria-hidden="true"><g class="ip-icon-desktop"><use href="assets/section/iphone/glyphs.svg#arrow-up"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#withdrawal"/></svg></span>
+      <span class="ip-tx-name"><span>UBER *TRIP</span><small><picture class="ip-network-slot"><img src="assets/section/iphone/visa-mark.svg" alt="Visa"></picture><span><span class="ip-tx-mask">••</span> 9016<span class="ip-tx-category"> · Taxi services</span></span></small></span><time class="ip-tx-date" datetime="2026-11-29">Nov 29, 2026<small>8:16 AM</small></time>
       <span class="ip-amount"><b>−14.80 USD</b><small>−291.07 MXN</small></span>
      </li>
      <li>
-      <span class="ip-tx-icon declined" aria-hidden="true"><svg aria-hidden="true"><use href="assets/section/iphone/glyphs.svg#declined"/></svg></span>
-      <span class="ip-tx-name">RAPPI*MEXICO<small><img class="ip-network-mark" loading="lazy" src="assets/section/iphone/mastercard-mark.svg" alt="Mastercard"><span>•• 3710 · Declined</span></small></span><time class="ip-tx-date" datetime="2026-11-28">Nov 28, 2026<small>7:38 PM</small></time>
+      <span class="ip-tx-icon declined" aria-hidden="true"><svg aria-hidden="true"><g class="ip-icon-desktop"><use href="assets/section/iphone/glyphs.svg#declined"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#declined"/></svg></span>
+      <span class="ip-tx-name"><span>RAPPI*MEXICO</span><small><picture class="ip-network-slot"><img src="assets/section/iphone/mastercard-mark.svg" alt="Mastercard"></picture><span><span class="ip-tx-mask">••</span> 3710<span class="ip-tx-category"> · Declined</span></span></small></span><time class="ip-tx-date" datetime="2026-11-28">Nov 28, 2026<small>7:38 PM</small></time>
       <span class="ip-amount declined"><b>−5.11 USD</b><small>−100.50 MXN</small></span>
      </li>
      <li>
-      <span class="ip-tx-icon" aria-hidden="true"><svg aria-hidden="true"><use href="assets/section/iphone/glyphs.svg#cash"/></svg></span>
-      <span class="ip-tx-name">BBVA MEXICO ATM<small><img class="ip-network-mark" loading="lazy" src="assets/section/iphone/mastercard-mark.svg" alt="Mastercard"><span>•• 3710 · Cash withdrawal</span></small></span><time class="ip-tx-date" datetime="2026-11-28">Nov 28, 2026<small>6:24 PM</small></time>
+      <span class="ip-tx-icon" aria-hidden="true"><svg aria-hidden="true"><g class="ip-icon-desktop"><use href="assets/section/iphone/glyphs.svg#arrow-up"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#withdrawal"/></svg></span>
+      <span class="ip-tx-name"><span>BBVA MEXICO ATM</span><small><picture class="ip-network-slot"><img src="assets/section/iphone/mastercard-mark.svg" alt="Mastercard"></picture><span><span class="ip-tx-mask">••</span> 3710<span class="ip-tx-category"> · Cash withdrawal</span></span></small></span><time class="ip-tx-date" datetime="2026-11-28">Nov 28, 2026<small>6:24 PM</small></time>
       <span class="ip-amount"><b>−76.27 USD</b><small>−1,500.00 MXN</small></span>
      </li>
      <li>
-      <span class="ip-tx-icon" aria-hidden="true"><svg aria-hidden="true"><use href="assets/section/iphone/glyphs.svg#basket"/></svg></span>
-      <span class="ip-tx-name">LA COMER<small><img class="ip-network-mark" loading="lazy" src="assets/section/iphone/mastercard-mark.svg" alt="Mastercard"><span>•• 3710 · Groceries</span></small></span><time class="ip-tx-date" datetime="2026-11-28">Nov 28, 2026<small>2:12 PM</small></time>
+      <span class="ip-tx-icon" aria-hidden="true"><svg aria-hidden="true"><g class="ip-icon-desktop"><use href="assets/section/iphone/glyphs.svg#arrow-up"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#withdrawal"/></svg></span>
+      <span class="ip-tx-name"><span>LA COMER</span><small><picture class="ip-network-slot"><img src="assets/section/iphone/mastercard-mark.svg" alt="Mastercard"></picture><span><span class="ip-tx-mask">••</span> 3710<span class="ip-tx-category"> · Groceries</span></span></small></span><time class="ip-tx-date" datetime="2026-11-28">Nov 28, 2026<small>2:12 PM</small></time>
       <span class="ip-amount"><b>−43.10 USD</b><small>−847.60 MXN</small></span>
      </li>
     </ul>
    </div>
    <div class="ip-dock">
     <div class="ip-nav">
-     <span class="ip-nav-current"><svg aria-hidden="true"><use href="assets/section/iphone/glyphs.svg#overview"/></svg>Dashboard</span>
-     <span><svg aria-hidden="true"><use href="assets/section/iphone/glyphs.svg#card-deck"/></svg>My cards</span>
-     <span><svg aria-hidden="true"><use href="assets/section/iphone/glyphs.svg#top-up"/></svg>Top-up</span>
-     <span data-phone-target="security"><svg aria-hidden="true"><use href="assets/section/iphone/glyphs.svg#security"/></svg>Security</span>
+     <span class="ip-nav-current"><svg aria-hidden="true"><g class="ip-icon-desktop"><use href="assets/section/iphone/glyphs.svg#home"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#home"/></svg><span class="ip-nav-label">Home</span></span>
+     <button type="button" data-wallet-view="codes" aria-haspopup="dialog"><svg aria-hidden="true"><g class="ip-icon-desktop"><use href="assets/section/iphone/glyphs.svg#codes"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#codes"/></svg><span class="ip-nav-label">Codes</span></button>
+     <span class="ip-nav-notifications"><svg aria-hidden="true"><g class="ip-icon-desktop"><use href="assets/section/iphone/glyphs.svg#notifications"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#notifications"/></svg><span class="ip-nav-label">Notifications</span></span>
+     <span data-phone-target="security"><svg aria-hidden="true"><g class="ip-icon-desktop"><use href="assets/section/iphone/glyphs.svg#settings"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#settings"/></svg><span class="ip-nav-label">Settings</span></span>
     </div>
    </div>
    <div class="ip-home" aria-hidden="true"></div>
@@ -426,7 +430,7 @@
    <button type="button" class="dashboard-dismiss" aria-label="Close explanation">×</button>
    <div id="guide-deposit" hidden><h3>Your card top-up</h3><p>This completed USDC deposit added $250 to Visa •• 6428.</p></div>
    <div id="guide-codes" hidden><h3>Find an auth code</h3><p>The back of Visa •• 9016 shows its example payment confirmation code.</p></div>
-   <div id="guide-security" hidden><h3>Secure sign-in</h3><p>Open Security for your sign-in options. Protect your account with a passkey, a YubiKey or two-factor authentication.</p></div>
+   <div id="guide-security" hidden><h3>Secure sign-in</h3><p>Your sign-in options let you protect your account with a passkey, a YubiKey or two-factor authentication.</p></div>
    <div id="guide-phone" hidden><h3>A shortcut to your dashboard</h3><p>Open the dashboard in Safari on your iPhone. Tap Share, choose Add to Home Screen, then tap Add.</p></div>
    <nav class="dashboard-step-nav" aria-label="Dashboard guide steps">
     <button type="button" data-guide-step="back">Back</button>
@@ -448,18 +452,17 @@
   <ol class="guide-steps" role="list" aria-label="Steps to get your cards">
    <li id="guide-order-step"><div class="guide-media guide-order-art"><img src="assets/hero/order-phone-preview.webp?v=restored-order-background" width="1440" height="2988" alt="Goblin card order screen on iPhone" loading="lazy" decoding="async"></div><h3>Order your cards.</h3><p>Pay $350 in supported crypto for a physical card and a virtual card.</p></li>
    <li id="guide-delivery-step">
-    <div class="guide-media guide-delivery" role="img" aria-label="International UPS delivery or EU locker pickup">
-     <div class="delivery-art" aria-hidden="true">
-      <img class="delivery-ups" src="assets/hero/delivery-ups-flat.svg" width="52" height="62" alt="">
-      <div class="delivery-lock">
-       <span class="delivery-lock-shackle"></span>
-       <div class="delivery-lock-body">
-        <span class="delivery-lock-display">****</span>
-        <div class="delivery-lock-keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-       </div>
-      </div>
+    <div class="guide-media guide-delivery">
+     <div class="delivery-art">
+      <button type="button" class="delivery-switch" role="switch" aria-label="Card lock preview" aria-checked="true">
+       <span class="delivery-thumb" aria-hidden="true">
+        <svg class="delivery-locked" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9V6a4 4 0 0 1 8 0v3"/><rect x="4" y="9" width="16" height="13" rx="4"/><path d="M12 17v-2a.75 .75 0 1 0-.01 0"/></svg>
+        <svg class="delivery-unlocked" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.127 5A4 4 0 0 1 16 6V9"/><rect x="4" y="9" width="16" height="13" rx="4"/><path d="M12 17v-2a.75 .75 0 1 0-.01 0"/></svg>
+       </span>
+      </button>
      </div>
     </div>
+    <script type="module" src="delivery-switch.js"></script>
     <h3>Choose delivery.</h3><p>Choose tracked international shipping or EU locker delivery for your physical card.</p>
    </li>
    <li id="guide-top-up">
@@ -718,11 +721,6 @@
           </ul>
         </div>
       </nav>
-    </div>
-    <div class="footer-disclosures">
-      <p>Goblin Solutions LLC operates Goblin Cards. Goblin Physical is a Mastercard with a balance in Mexican pesos (MXN). Goblin Virtual is a separate Visa card with a balance in US dollars (USD) and supports Apple Pay, Google Pay, and 3D Secure.</p>
-      <p>Goblin Physical does not require identity documents. Goblin Cards processes data needed to operate the service and meet provider requirements. This may include transaction records, crypto wallet addresses used for top-ups, delivery and contact details, and technical information. Goblin Cards does not sell personal data.</p>
-      <p>The card service is available to people aged 18 or older. <a href="./pricing/#restrictions">Country and merchant restrictions</a> apply.</p>
     </div>
   </div>
 </footer>
