@@ -178,6 +178,11 @@
     transform:translateY(calc(.5 * var(--wallet-display-px)));
     height:calc(var(--wallet-space) + 9.6cqw); padding:var(--wallet-space) var(--wallet-edge) 0 var(--wallet-edge-start);
   }
+  /* Both painted glyphs occupy 52% of the circle's diameter. */
+  .ip-content .ip-heading-action svg { width:65.7%; height:auto; }
+  .ip-content .ip-heading-action[aria-label="FAQ"] svg {
+    width:64.1%; translate:0 -.37%; /* Centre the ink from the arc to the dot. */
+  }
   .wallet-overview, .wallet-sheet { font-size:3.85cqw; line-height:1.24; }
   .wallet-overview { display:contents; }
   .ip-content .ip-home { height:calc(var(--wallet-edge) + .15 * var(--wallet-space) + var(--wallet-display-px)); }
@@ -365,6 +370,8 @@
 .ip-tx-name { margin-inline:calc(2.67 * var(--tx-unit)) calc(3.56 * var(--tx-unit)); overflow:visible; }
 .ip-tx-icon { width:calc(8.9 * var(--tx-unit)); height:calc(8.9 * var(--tx-unit)); }
 .ip-content .ip-tx-icon svg { width:67%; height:67%; }
+.ip-content .ip-tx-icon:is(.declined,.withdrawal) svg { width:100%; height:100%; color:#fff; }
+.ip-tx-icon.deposit { display:block; background:none; }
 .ip-tx-name, .ip-amount {
   display:grid; align-self:stretch; align-items:center; row-gap:0;
   grid-template-rows:minmax(max-content,1fr) minmax(calc(3.9 * var(--tx-unit)),auto);
@@ -424,20 +431,9 @@
   .ip-icon-mobile { display:inline; }
   .ip-tx-name > span { font-size:var(--tx-primary-size); }
   .ip-amount > b { translate:calc(-.12 * var(--tx-unit)) 0; }
-  .ip-content .ip-tx-icon.deposit {
-    /* Keep the original proportions of lift toward white and fall toward black. */
-    --deposit-highlight:oklch(84.8205% 0.202618 146.4997);
-    --deposit-midpoint:oklch(82.04% 0.248549 146.3022);
-    --deposit-shade:oklch(66.4654% 0.201375 146.3);
-    background-color:#00ec52;
-    background-image:linear-gradient(180deg in srgb, var(--deposit-highlight), var(--deposit-midpoint) 50%, var(--deposit-shade));
-    color:#fff;
-  }
-  .ip-content .ip-tx-icon.deposit svg { filter:drop-shadow(0 .4px 1.1px rgb(0 42 15 / 24%)); }
   .ip-content .ip-tx-icon.declined {
-    background-color:#ff3e4b;
-    background-image:linear-gradient(180deg in srgb, #ff7779, #ff3e4b 50%, #d61935);
-    color:var(--wallet-panel);
+    background-color:var(--wallet-declined);
+    background-image:linear-gradient(180deg in srgb, #ff7779, var(--wallet-declined) 50%, #d61935);
   }
   .ip-content .ip-tx-icon:not(.deposit,.declined) {
     background-image:linear-gradient(180deg in srgb, #595b62, #36373c 50%, #24252a);

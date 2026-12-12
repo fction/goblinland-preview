@@ -12,10 +12,9 @@
   <div class="collection-panel">
     <script defer src="collection-trail.js"></script>
     <div class="collection-copy">
-      <h1 id="collection-heading">Your money. Your terms.</h1>
+      <h1 id="collection-heading"><span>Your money.</span> <span>Your terms.</span> <span>No KYC.</span></h1>
       <p class="collection-summary">Physical and virtual cards for global spending, funded with crypto.</p>
       <div class="collection-actions"><a data-cta="primary" data-size="l" href="https://app.goblincards.com/order">Get your cards</a><a data-cta="secondary" data-size="l" href="#how-it-works">How it works</a></div>
-      <p class="collection-note">Physical + virtual · $350 with tracked shipping</p>
     </div>
     <div class="collection-cards" role="img" aria-label="Silver, green and graphite Goblin Cards with the green card in front">
       <picture><source media="(max-width:650px)" srcset="assets/hero/portrait-wallet-clean-seat-Virtual.png" data-before-lit-edge="assets/hero/portrait-clean-edge-Virtual.png" data-before-edge="assets/hero/portrait-varnish-Virtual.png" data-before-varnish="assets/hero/portrait-sign-v2-Virtual.png" data-before-palette="assets/hero/portrait-toplight-Virtual.png"><img class="collection-silver" src="assets/hero/portrait-approved-Virtual.png" data-before-balance="assets/hero/portrait-fine-flake-Virtual.png" data-before-all-flakes="assets/hero/portrait-satin-grain-Virtual.png" data-before-side-soft="assets/hero/portrait-contact-relief-Virtual.png" data-before-relief="assets/hero/portrait-contact-continuous-Virtual.png" data-before-side-layout="assets/hero/portrait-contact-satin-Virtual.png" data-before-contact="assets/hero/portrait-chip-seat-Virtual.png" data-before-seat="assets/hero/portrait-chip-reflection-Virtual.png" data-before-reflection="assets/hero/portrait-satin-silver.png" data-before="assets/hero/portrait-studio-Virtual.webp" alt="" width="622" height="982"></picture>
@@ -127,25 +126,25 @@
 
 <section id="card-capabilities" aria-labelledby="card-capabilities-heading">
   <div class="compare-panel">
+    <h2 id="card-capabilities-heading">Compare your cards.</h2>
     <fieldset class="compare-switch">
       <legend class="sr-only">Card type</legend>
       <label><input type="radio" name="capabilities-card" value="physical" aria-controls="compare-content" checked><span>Physical</span></label>
       <label><input type="radio" name="capabilities-card" value="virtual" aria-controls="compare-content"><span>Virtual</span></label>
     </fieldset>
-    <h2 id="card-capabilities-heading">Compare your cards.</h2>
     <div id="compare-content">
       <dl class="compare-values">
         <div>
           <dt>In-store payments</dt>
-          <dd class="compare-swap"><span>Chip &amp; tap</span><span>Wallet</span></dd>
+          <dd class="compare-swap" data-resolve-ms="700"><span>Card</span><span>Tap</span></dd>
         </div>
         <div>
-          <dt>Daily ATM withdrawals</dt>
-          <dd class="compare-swap"><span>$500</span><span>None</span></dd>
+          <dt class="compare-atm-label"><span class="compare-atm-line"><span class="compare-daily"><span class="compare-daily-word">Daily&nbsp;</span></span><span class="compare-atm">ATM</span></span> withdrawals</dt>
+          <dd class="compare-swap" data-resolve-ms="600"><span>$500</span><span class="compare-unavailable">No</span></dd>
         </div>
         <div>
-          <dt class="compare-swap"><span>Goblin FX fee</span><span>FX vs. reference rate</span></dt>
-          <dd class="compare-swap"><span>0%</span><span>≈1.5%</span></dd>
+          <dt>Goblin FX fee</dt>
+          <dd class="compare-swap" data-resolve-ms="700"><span>0%</span><span>≈1.5%</span></dd>
         </div>
       </dl>
       <div class="compare-detail">
@@ -159,6 +158,7 @@
     </div>
   </div>
 </section>
+<script type="module" src="card-comparison.js"></script>
 
 <section id="next-section" class="account-section">
 <div id="capabilities" role="region" aria-label="Your account" hidden>
@@ -368,32 +368,32 @@
     </div>
     <ul>
      <li data-phone-target="deposit">
-      <span class="ip-tx-icon deposit" aria-hidden="true"><svg aria-hidden="true"><g class="ip-icon-desktop"><use href="assets/section/iphone/glyphs.svg#arrow-down"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#deposit"/></svg></span>
-      <span class="ip-tx-name"><span>USDC DEPOSIT</span><small><picture class="ip-network-slot"><img src="assets/section/iphone/visa-mark.svg" alt="Visa"></picture><span><span class="ip-tx-mask">••</span> 6428<span class="ip-tx-category"> · Top-up</span></span></small></span><time class="ip-tx-date" datetime="2026-11-29">Nov 29, 2026<small>12:41 PM</small></time>
+      <img class="ip-tx-icon deposit" src="assets/dashboard-wallet/xmr-outline.svg" width="24" height="24" alt="">
+      <span class="ip-tx-name"><span>XMR DEPOSIT</span><small><picture class="ip-network-slot"><img src="assets/section/iphone/visa-mark.svg" alt="Visa"></picture><span><span class="ip-tx-mask">••</span> 6428<span class="ip-tx-category"> · Top-up</span></span></small></span><time class="ip-tx-date" datetime="2026-11-29">Nov 29, 2026<small>12:41 PM</small></time>
       <span class="ip-amount deposit"><b>+250.00 USD</b><small>+4,916.76 MXN</small></span>
      </li>
      <li>
-      <span class="ip-tx-icon" aria-hidden="true"><svg aria-hidden="true"><g class="ip-icon-desktop"><use href="assets/section/iphone/glyphs.svg#arrow-up"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#withdrawal"/></svg></span>
+      <span class="ip-tx-icon withdrawal" aria-hidden="true"><svg aria-hidden="true"><use href="assets/dashboard-wallet/hybrid-mobile.svg#withdrawal"/></svg></span>
       <span class="ip-tx-name"><span>PANADERIA ROSETTA</span><small><picture class="ip-network-slot"><img src="assets/section/iphone/mastercard-mark.svg" alt="Mastercard"></picture><span><span class="ip-tx-mask">••</span> 3710<span class="ip-tx-category"> · Cafés</span></span></small></span><time class="ip-tx-date" datetime="2026-11-29">Nov 29, 2026<small>10:07 AM</small></time>
       <span class="ip-amount"><b>−9.16 USD</b><small>−180.15 MXN</small></span>
      </li>
      <li>
-      <span class="ip-tx-icon" aria-hidden="true"><svg aria-hidden="true"><g class="ip-icon-desktop"><use href="assets/section/iphone/glyphs.svg#arrow-up"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#withdrawal"/></svg></span>
+      <span class="ip-tx-icon withdrawal" aria-hidden="true"><svg aria-hidden="true"><use href="assets/dashboard-wallet/hybrid-mobile.svg#withdrawal"/></svg></span>
       <span class="ip-tx-name"><span>UBER *TRIP</span><small><picture class="ip-network-slot"><img src="assets/section/iphone/visa-mark.svg" alt="Visa"></picture><span><span class="ip-tx-mask">••</span> 9016<span class="ip-tx-category"> · Taxi services</span></span></small></span><time class="ip-tx-date" datetime="2026-11-29">Nov 29, 2026<small>8:16 AM</small></time>
       <span class="ip-amount"><b>−14.80 USD</b><small>−291.07 MXN</small></span>
      </li>
      <li>
-      <span class="ip-tx-icon declined" aria-hidden="true"><svg aria-hidden="true"><g class="ip-icon-desktop"><use href="assets/section/iphone/glyphs.svg#declined"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#declined"/></svg></span>
+      <span class="ip-tx-icon declined" aria-hidden="true"><svg aria-hidden="true"><use href="assets/dashboard-wallet/hybrid-mobile.svg#declined"/></svg></span>
       <span class="ip-tx-name"><span>RAPPI*MEXICO</span><small><picture class="ip-network-slot"><img src="assets/section/iphone/mastercard-mark.svg" alt="Mastercard"></picture><span><span class="ip-tx-mask">••</span> 3710<span class="ip-tx-category"> · Declined</span></span></small></span><time class="ip-tx-date" datetime="2026-11-28">Nov 28, 2026<small>7:38 PM</small></time>
       <span class="ip-amount declined"><b>−5.11 USD</b><small>−100.50 MXN</small></span>
      </li>
      <li>
-      <span class="ip-tx-icon" aria-hidden="true"><svg aria-hidden="true"><g class="ip-icon-desktop"><use href="assets/section/iphone/glyphs.svg#arrow-up"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#withdrawal"/></svg></span>
+      <span class="ip-tx-icon withdrawal" aria-hidden="true"><svg aria-hidden="true"><use href="assets/dashboard-wallet/hybrid-mobile.svg#withdrawal"/></svg></span>
       <span class="ip-tx-name"><span>BBVA MEXICO ATM</span><small><picture class="ip-network-slot"><img src="assets/section/iphone/mastercard-mark.svg" alt="Mastercard"></picture><span><span class="ip-tx-mask">••</span> 3710<span class="ip-tx-category"> · Cash withdrawal</span></span></small></span><time class="ip-tx-date" datetime="2026-11-28">Nov 28, 2026<small>6:24 PM</small></time>
       <span class="ip-amount"><b>−76.27 USD</b><small>−1,500.00 MXN</small></span>
      </li>
      <li>
-      <span class="ip-tx-icon" aria-hidden="true"><svg aria-hidden="true"><g class="ip-icon-desktop"><use href="assets/section/iphone/glyphs.svg#arrow-up"/></g><use class="ip-icon-mobile" href="assets/dashboard-wallet/hybrid-mobile.svg#withdrawal"/></svg></span>
+      <span class="ip-tx-icon withdrawal" aria-hidden="true"><svg aria-hidden="true"><use href="assets/dashboard-wallet/hybrid-mobile.svg#withdrawal"/></svg></span>
       <span class="ip-tx-name"><span>LA COMER</span><small><picture class="ip-network-slot"><img src="assets/section/iphone/mastercard-mark.svg" alt="Mastercard"></picture><span><span class="ip-tx-mask">••</span> 3710<span class="ip-tx-category"> · Groceries</span></span></small></span><time class="ip-tx-date" datetime="2026-11-28">Nov 28, 2026<small>2:12 PM</small></time>
       <span class="ip-amount"><b>−43.10 USD</b><small>−847.60 MXN</small></span>
      </li>
@@ -422,13 +422,13 @@
  <div class="dashboard-screen" hidden>
   <div class="dashboard-fog" aria-hidden="true"></div>
   <div class="dashboard-target" aria-hidden="true" hidden>
-   <span data-fragment="deposit" hidden><span>USDC DEPOSIT<small>Visa •• 6428</small></span><b>+250.00 USD<small>+4,916.76 MXN</small></b></span>
+   <span data-fragment="deposit" hidden><span>XMR DEPOSIT<small>Visa •• 6428</small></span><b>+250.00 USD<small>+4,916.76 MXN</small></b></span>
    <span data-fragment="security" hidden>Security</span>
   </div>
   <div class="dashboard-phone-action" hidden><small>Safari on iPhone</small><strong>Add to Home Screen <span aria-hidden="true">⊞</span></strong></div>
   <div class="dashboard-note" role="region" tabindex="-1" hidden>
    <button type="button" class="dashboard-dismiss" aria-label="Close explanation">×</button>
-   <div id="guide-deposit" hidden><h3>Your card top-up</h3><p>This completed USDC deposit added $250 to Visa •• 6428.</p></div>
+   <div id="guide-deposit" hidden><h3>Your card top-up</h3><p>This completed XMR deposit added $250 to Visa •• 6428.</p></div>
    <div id="guide-codes" hidden><h3>Find an auth code</h3><p>The back of Visa •• 9016 shows its example payment confirmation code.</p></div>
    <div id="guide-security" hidden><h3>Secure sign-in</h3><p>Your sign-in options let you protect your account with a passkey, a YubiKey or two-factor authentication.</p></div>
    <div id="guide-phone" hidden><h3>A shortcut to your dashboard</h3><p>Open the dashboard in Safari on your iPhone. Tap Share, choose Add to Home Screen, then tap Add.</p></div>
