@@ -105,7 +105,7 @@ export function createDashboardWallet(content) {
 
   function list(rows) {
     return '<div class="wallet-sheet-mini wallet-transactions">' + rows.map(row =>
-      `<div><span>${row.merchant}<small>•• ${row.digits}</small></span><b>${row.amount}<small>${row.mxn}</small></b></div>`).join('') + '</div>';
+      `<div><span>${row.merchant}<small>•• ${row.digits}</small></span><b class="${row.declined ? 'declined' : row.amount.startsWith('+') ? 'deposit' : ''}">${row.amount}<small>${row.mxn}</small></b></div>`).join('') + '</div>';
   }
 
   function showPage(title, description, extra = '') {
@@ -160,6 +160,8 @@ export function createDashboardWallet(content) {
       showPage('Order a card', 'Physical Mastercard and virtual Visa.', '<a class="wallet-back" href="https://app.goblincards.com/order">Get your cards ↗</a>');
     } else if (view === 'top-up') {
       showPage('Top-up', 'Your most recent deposit.', list(activity.filter(row => row.amount.startsWith('+'))));
+    } else if (view === 'notifications') {
+      showPage('Notifications', 'Declined payments', list(activity.filter(row => row.declined)));
     } else if (view === 'security') {
       showPage('Security', 'Protect your account with a passkey, a YubiKey or two-factor authentication.');
     } else showPage('Transactions', 'Recent activity across your cards.', list(activity));
@@ -209,6 +211,9 @@ export function createDashboardWallet(content) {
     }
   });
 
+  layer.addEventListener('click', event => {
+    if (event.target === layer && !content.inert) close();
+  });
   sheet.addEventListener('pointerdown', event => {
     if (!event.isPrimary || !event.target.closest('.wallet-full')) return;
     swipeStart = {id:event.pointerId, x:event.clientX, y:event.clientY};

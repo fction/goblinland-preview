@@ -28,3 +28,12 @@ h3,h4,h5,h6,#next-section .av4 h3,#how-it-works .how-step h3{font-family:var(--b
 .site-header.site-chrome .brand{font-family:Eurostile,Arial,sans-serif;font-weight:700}
 .arrow{font-family:Arial,sans-serif;font-weight:400}
 strong,b{font-weight:700}
+
+/* Reserve title boxes from the first paint while the local comparison loads.
+   A stalled module must leave readable titles. Normal routes never opt in. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  html[data-reveal-preview="boot"] main :is(h1,h2) {
+    animation:signature-bootstrap 0s 3s backwards !important;
+  }
+}
+@keyframes signature-bootstrap { from { opacity:0 } }

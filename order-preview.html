@@ -7,121 +7,211 @@
 <title>Order your cards · Goblin Cards preview</title>
 <link rel="stylesheet" href="brand.css">
 <style>
+/* Use the same local faces, optical margins and screen-relative type as the wallet. */
+@font-face {font-family:"Mockup SF UI";src:local("SF UI Display Medium"),local("SFUIDisplay-Medium");font-weight:400 500}
+@font-face {font-family:"Mockup SF UI";src:local("SF UI Display Semibold"),local("SFUIDisplay-Semibold");font-weight:600}
+@font-face {font-family:"Mockup SF UI";src:local("SF UI Display Bold"),local("SFUIDisplay-Bold");font-weight:650 900}
 * {box-sizing:border-box}
 html {color-scheme:dark}
-body {margin:0;min-height:100svh;display:grid;place-items:center;background:#141415;color:#fafafa}
+body {margin:0;min-height:100svh;display:grid;place-items:center;background:#141415}
 .phone {position:relative;container-type:inline-size;width:min(96vw,410px,46svh);aspect-ratio:1440/2988}
 .phone::after {content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:url("assets/hero/order-iphone-17-pro-max-silver.webp") center/contain no-repeat}
-.screen {--sf-text:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF UI Text","Segoe UI",sans-serif;--sf-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF UI Display","Segoe UI",sans-serif;position:absolute;inset:2.008032% 4.166667%;border-radius:12.916667cqw;background:radial-gradient(ellipse 84% 38% at 5% 0%,rgb(255 255 255 / .085) 0%,rgb(255 255 255 / .055) 33%,rgb(255 255 255 / .016) 72%,transparent 100%),#242425;color:var(--paper);overflow:hidden;display:flex;flex-direction:column;font:400 3.65cqw/1.45 var(--sf-text)}
-.screen::before {content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:
-  linear-gradient(90deg,rgb(0 0 0 / var(--shade-side,.5)),transparent 49%,transparent 51%,rgb(0 0 0 / var(--shade-side,.5))),
-  linear-gradient(180deg,rgb(0 0 0 / var(--shade-top,.8)),rgb(0 0 0 / calc(var(--shade-top,.8)*.698)) 7%,rgb(0 0 0 / calc(var(--shade-top,.8)*.337)) 16%,rgb(0 0 0 / calc(var(--shade-top,.8)*.105)) 28%,transparent 48%),
-  linear-gradient(to top,rgb(0 0 0 / var(--shade-bottom,.8)),rgb(0 0 0 / calc(var(--shade-bottom,.8)*.55)) 50%,transparent) bottom / 100% var(--shade-height,100%) no-repeat}
-html[data-card-embed], html[data-card-embed] body {background:transparent;overflow:hidden}
-html[data-card-embed] {color-scheme:normal}
-html[data-card-embed] .screen {color-scheme:dark}
-html[data-card-embed] .phone {width:100vw}
-.screen > * {position:relative}
-.status,nav {position:relative;z-index:1}
-.status {display:block;width:100%;height:auto;flex:none}
-nav {display:flex;align-items:center;justify-content:space-between;height:12cqw;padding:0 5.5cqw}
-.order-heading {margin:0;font:500 5.5cqw/1.15 var(--sf-display);letter-spacing:-.025em}
-.progress {display:flex;gap:1cqw}
-.progress i {width:3.7cqw;height:.7cqw;background:#39393c;border-radius:2cqw}
-.progress .done {background:var(--brand-accent)}
-html[data-card-embed] .progress .done {visibility:hidden}
-main {display:flex;flex-direction:column;flex:1;min-height:0;padding:3.5cqw 5.5cqw 0}
-#order,section:not([hidden]) {display:flex;flex:1;min-height:0;flex-direction:column}
-#order section:first-child fieldset {margin-top:0;margin-bottom:1.2cqw}
-main:has(#order section:first-child:not([hidden])) {padding-top:7cqw}
-#title {font:650 9cqw/.99 var(--sf-display);letter-spacing:-.05em;margin:0 0 5cqw}
-h2,legend {font:500 4cqw/1.3 var(--sf-text);margin:0 0 2.4cqw;padding:0}
-fieldset {position:relative;border:0;margin:0;padding:0;min-width:0}
-.order-stage {position:relative;isolation:isolate;flex:1;display:flex;flex-direction:column}
-.art {display:grid;place-items:center;position:relative;isolation:isolate}
-.card {display:block;width:72cqw;height:auto;filter:drop-shadow(0 1.1cqw 1.5cqw rgb(0 0 0 / .48))}
-.product {display:grid;text-align:center;justify-items:center;align-content:center;flex:none;margin:12.5cqw auto auto;width:100%}
-.product strong {font:550 5.2cqw/1.2 var(--sf-text);letter-spacing:-.02em;color:#dedee0}
-.amount {margin-top:1.5cqw;font:600 16.5cqw/1 var(--sf-display);letter-spacing:-.052em;font-variant-numeric:lining-nums}
-.amount span {color:#a3a4a8;font-weight:450}
-.product small {
-  display:inline-flex;align-items:center;gap:1.2cqw;margin-top:2.8cqw;padding:1.6cqw 3.6cqw;border-radius:999px;
-  background:
-    radial-gradient(ellipse 85% 64% at 50% 0%,rgb(0 0 0 / .18),transparent),
-    radial-gradient(ellipse 78% 62% at 50% 100%,rgb(255 255 255 / .032),transparent),
-    rgb(255 255 255 / .022);
-  color:#d5d8d6;font:500 3.65cqw/1.25 var(--sf-text)
+.screen {
+  --wallet-panel:#111111;--wallet-accent:#00fa58;--wallet-muted:#a4a6aa;--edge:5.25cqw;
+  position:absolute;inset:2.008032% 4.166667%;border-radius:12.916667cqw;overflow:hidden;
+  display:flex;flex-direction:column;container-type:inline-size;
+  isolation:isolate;color:#f3f4f4;color-scheme:dark;
+  background:#000;
+  font:500 3.55cqw/1.25 -apple-system,BlinkMacSystemFont,"SF Pro Text","Mockup SF UI",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
 }
-.product small svg {width:4cqw;height:4cqw;fill:none;stroke:currentColor;stroke-width:1.6}
-.fields,.summary {background:linear-gradient(145deg,#1e1e20,#171719);border-radius:3.8cqw;padding:0 3.6cqw;box-shadow:inset 0 0 0 1px #ffffff0b}
-.choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:3.6cqw;overflow:hidden;background:rgb(255 255 255 / .045);box-shadow:inset 0 1px rgb(255 255 255 / .035),0 1.4cqw 3cqw -.6cqw rgb(0 0 0 / .28)}
-.choice {position:relative;display:grid;align-content:center;justify-items:start;gap:1.6cqw;min-height:18cqw;padding:2.8cqw 3.3cqw;color:#ababae;font:550 3.65cqw/1.3 var(--sf-text);cursor:pointer}
-.choice + .choice {border-left:1px solid rgb(255 255 255 / .055)}
-.choice:has(:checked) {background:linear-gradient(to bottom,rgb(255 255 255 / .095),rgb(255 255 255 / .065));color:#efefef;font-weight:600;box-shadow:inset 0 1px rgb(255 255 255 / .06)}
-.choice svg {width:5.6cqw;height:5.6cqw;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round}
-.choice input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.choice:has(:focus-visible) {outline:2px solid var(--brand-accent);outline-offset:-3px}
-.row {display:flex;align-items:center;justify-content:space-between;gap:2.8cqw;min-height:13.2cqw}
-.row + .row {border-top:1px solid #303032}
-.fields label {display:grid;gap:.65cqw;padding:2.5cqw 0}
-.fields label:focus-within span {color:#92dfaa}
-.fields label:focus-within input,.fields label:focus-within select {outline:0;box-shadow:0 1px 0 #78c68d}
-.pay-block {margin-top:5cqw}
-.fields select {cursor:pointer}
-.fields label + label {border-top:1px solid #303032}
-.fields span,.row span {font-size:3.2cqw;color:#b2b2b6}
-input,select,button {font:inherit}
-.fields input,.fields select {background:transparent;border:0;color:#fff;width:100%;min-width:0;padding:.8cqw 0;font-size:4cqw}
-.fields select option {background:#19191b}
-input::placeholder {color:#838388}
-:focus-visible {outline:2px solid var(--brand-accent);outline-offset:1px}
-footer {padding:4cqw 5.5cqw 2cqw;flex:none}
-.cost {display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff16;margin-bottom:3.5cqw;padding-top:3.5cqw;color:#bdbdc1}
-.cost strong {font:600 6.5cqw/1 var(--sf-display);color:white}
-#title:focus {outline:none}
-.row strong {min-width:0;}
-.actions {display:flex;gap:2cqw}
-button {border:0;border-radius:8cqw;min-height:12cqw;cursor:pointer;color:white}
-
-#next {flex:1;padding-block:0 .65cqw;font-weight:600;color:#041306;background:var(--brand-accent)}
-.home {width:30cqw;height:1cqw;background:#ececee;border-radius:3cqw;margin:3.4cqw auto 0}
-.row strong {text-align:right;max-width:68%;font-size:3.55cqw;overflow-wrap:anywhere;font-weight:500}
+.wallpaper,.delivery-lens image {filter:url(#ray-color) brightness(90%)}
+.wallpaper {
+  position:absolute;top:0;left:0;width:100%;height:auto;z-index:-1;pointer-events:none;
+  mask-image:linear-gradient(to bottom,#000 33%,#000000f4 37%,#000000d7 41%,#000000a8 45%,
+    #00000075 49%,#00000043 53%,#0000001b 57%,#00000006 61%,transparent 65%);
+}
+html[data-card-embed],html[data-card-embed] body {background:transparent;overflow:hidden;color-scheme:normal}
+html[data-card-embed] .phone {width:100vw}
 [hidden] {display:none!important}
-.screen:has(#order section:first-child:not([hidden])) nav {height:11cqw}
-main:has(#order section:first-child:not([hidden])) {padding-top:2cqw}
-#order section:first-child fieldset {margin:0 0 3.5cqw}
-.choices {padding:.8cqw;background:#1c1d1e;box-shadow:inset 0 1px #ffffff09,0 1.4cqw 3.5cqw -.5cqw #0007;border-radius:8cqw}
-.choice {display:grid;place-items:center;padding:0 3.6cqw .65cqw;min-height:8.6cqw;border-radius:8cqw;font:550 3.85cqw/1.25 var(--sf-text)}
-.choice + .choice {border:0}
-.choice:has(:checked) {background:radial-gradient(ellipse at 45% 0%,#494a4b,transparent 80%),#353637;color:var(--paper);box-shadow:inset 0 1px #ffffff16,0 .5cqw 1.4cqw #0005}
-.entry-fields.fields {padding:0 4cqw;background:#242526;border-radius:4.4cqw;box-shadow:inset 0 1px #ffffff10,0 2cqw 4cqw -.8cqw #0008}
-.entry-fields.fields label {padding:3.2cqw 0;gap:.6cqw;border-bottom:0}
-.entry-fields.fields label:not([hidden]) ~ label:not([hidden]) {border-top:1px solid #ffffff0e}
-.entry-fields.fields span {font-size:3.45cqw;color:var(--silver)}
-.entry-fields.fields input {padding:0;font-size:4.55cqw}
-.referral {display:grid;grid-template-rows:auto 8cqw;gap:.65cqw;margin:4cqw 4cqw 0;position:relative;z-index:1}
-.referral span {color:#bcbcbf;font-size:3.65cqw}
-.referral input {width:100%;height:calc(8cqw + var(--referral-offset,4cqw));padding:0 0 .6cqw;border:0;border-bottom:1px solid #666668;border-radius:0;background:transparent;color:var(--paper);font-size:4.55cqw}
-.referral input:focus-visible {outline:0;border-bottom-color:#78c68d}
-.order-stage {justify-content:center;gap:3cqw;top:var(--referral-offset,4cqw)}
-.card {width:50cqw}
-.product {margin:0 auto}
-.product strong {font-size:4.2cqw}
-.amount {font-size:10cqw}
+input,select,button,h1,h2 {font:inherit;color:inherit}
+:focus-visible {outline:2px solid var(--wallet-accent);outline-offset:1px}
+.status {display:block;width:100%;height:auto;flex:none;position:relative;top:.45cqw}
+nav {display:flex;flex:none;align-items:center;justify-content:space-between;padding:1.5cqw var(--edge) 0;height:11.1cqw}
+.order-heading {margin:0;font-size:7.2cqw;font-weight:700;line-height:1;letter-spacing:-.045em;color:#f6f6f5}
+.order-heading:focus,#title:focus {outline:0}
+.progress {display:flex;gap:1.3cqw}
+.progress i {width:4.7cqw;height:1.15cqw;background:#393a3e;border-radius:1cqw}
+.progress .done {background:var(--wallet-accent)}
+main {display:flex;flex:1;flex-direction:column;min-height:0;padding:5.5cqw var(--edge) 0}
+#order,section {display:flex;flex:1;min-height:0;flex-direction:column}
+section {overflow-y:auto;scrollbar-width:thin;scrollbar-color:#404145 transparent;overscroll-behavior:contain}
+#title {font-size:6cqw;font-weight:650;letter-spacing:-.035em;margin:2cqw 0 4.5cqw}
+h2 {font-size:4.3cqw;font-weight:600;margin:0 0 2.4cqw}
+fieldset {border:0;margin:0 0 4cqw;padding:0;min-width:0}
+svg:not(.card,.delivery-lens) {display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Only the wallpaper is refracted. Controls sit on top of the glass. */
+.choices {
+  position:relative;isolation:isolate;display:grid;grid-template-columns:1.15fr 1fr;aspect-ratio:870/186;
+  border-radius:999px;padding:1.26cqw;
+}
+.delivery-lens,.choices::before {
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:inherit;
+}
+.delivery-lens {overflow:hidden;z-index:-2}
+.choices::before {
+  content:"";box-sizing:border-box;z-index:-1;
+  background:rgb(60 60 60 / .18);border:.24cqw solid rgb(255 255 255 / .09);
+}
+.choice {
+  display:grid;place-content:center;justify-items:center;gap:1.12cqw;position:relative;
+  border-radius:inherit;color:var(--wallet-muted);font-size:3.65cqw;font-weight:600;letter-spacing:-.015em;line-height:1.16;
+}
+.choice svg {width:7.5cqw;height:7.5cqw}
+.choice input {position:absolute;inset:0;border-radius:inherit;-webkit-tap-highlight-color:transparent;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.choice:has(:checked) {color:var(--wallet-accent);background:rgb(120 120 120 / .18)}
+.choice:has(:focus-visible) {outline:2px solid var(--wallet-accent);outline-offset:-2px}
+
+.fields,.summary,.referral {background:var(--wallet-panel);border-radius:6.7cqw;padding:0 4.5cqw}
+@supports (corner-shape:superellipse(1.54)) {
+  .fields,.summary,.referral {border-radius:8.8cqw;corner-shape:superellipse(1.54)}
+}
+.fields label {display:grid;grid-template-columns:auto minmax(0,1fr);gap:.6cqw 3.2cqw;padding:3.5cqw 0}
+.fields label:not([hidden]) ~ label:not([hidden]),.row + .row {border-top:.25cqw solid #ffffff0f}
+.fields span,.row span {color:var(--wallet-muted);font-size:3.6cqw}
+.fields svg,.referral svg {
+  grid-row:1/3;align-self:center;width:10.4cqw;height:10.4cqw;padding:2.15cqw;
+  border-radius:50%;background:#232323;color:#fff;
+}
+.fields svg .accent,.referral svg .accent {stroke:var(--wallet-accent)}
+.fields input,.fields select,.referral input {
+  min-width:0;width:100%;background:transparent;border:0;padding:0;
+  font-size:4.7cqw;font-weight:600;letter-spacing:-.025em;line-height:1.2;
+}
+.fields select {cursor:pointer}
+.fields select option {background:var(--wallet-panel)}
+input::placeholder {color:var(--wallet-muted);font-weight:500}
+label:focus-within span {color:var(--wallet-accent)}
+.fields :is(input,select):focus-visible,.referral input:focus-visible {outline:0;box-shadow:0 1px var(--wallet-accent)}
+.referral {display:flex;align-items:center;gap:3.2cqw;min-height:16.8cqw;margin-top:3.3cqw;font-size:4.1cqw;font-weight:600;white-space:nowrap}
+.referral svg {flex:none}
+.referral input {text-align:right;font-size:4.1cqw}
+.pay-block {margin-top:4cqw}
+.row {display:flex;align-items:center;justify-content:space-between;gap:2.8cqw;min-height:13.2cqw;padding-block:2cqw}
+.row strong {text-align:right;min-width:0;max-width:68%;font-size:3.9cqw;overflow-wrap:anywhere;font-weight:600}
+
+.order-stage {display:grid;align-content:center;justify-items:center;flex:1;gap:3cqw;padding:4cqw 0 0}
+.card {display:block;width:54cqw;height:auto}
+.product {display:grid;justify-items:center;gap:1.8cqw}
+.product strong {font-size:4.5cqw;font-weight:600;letter-spacing:-.02em}
+.amount {font-weight:650;font-size:12.5cqw;letter-spacing:-.045em;line-height:1.05;font-variant-numeric:tabular-nums}
+.amount span {color:#c4c6c8;font-size:.3em;letter-spacing:0}
+.product small {display:inline-flex;align-items:center;gap:1.3cqw;color:var(--wallet-muted);font-size:3.85cqw}
+.product small svg {width:4.5cqw;height:4.5cqw;stroke-width:1.6;color:var(--wallet-accent)}
+footer {padding:4cqw var(--edge) 0;flex:none}
+.cost {display:flex;justify-content:space-between;align-items:center;margin-bottom:4cqw;color:var(--wallet-muted)}
+.cost strong {font-size:6.5cqw;line-height:1;color:#f3f4f4;letter-spacing:-.035em}
+#next {width:100%;border:0;border-radius:999px;min-height:13.4cqw;cursor:pointer;font-size:4.45cqw;font-weight:650;color:var(--on-accent);background:var(--brand-accent)}
+#next:hover {background:var(--brand-hover)}
+#next:active {background:var(--wallet-accent)}
+.home {width:28cqw;height:1.15cqw;background:#eee;border-radius:3cqw;margin:2.8cqw auto 2.1cqw}
 </style>
 </head>
-<body><div class="phone"><div class="screen">
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs>
+  <filter id="ray-color" primitiveUnits="objectBoundingBox" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+   <!-- Keep a near-black graphite floor. Exclude green so beam highlights cannot raise the shadows. -->
+   <feColorMatrix in="SourceGraphic" type="matrix" values="
+      .210 0 .055 0 .007
+      .230 0 .060 0 .008
+      .260 0 .069 0 .009
+      0    0 0    1 0" result="graphite"/>
+   <feColorMatrix in="SourceGraphic" type="matrix" values="
+      .047 .157 .016 0 0
+      .251 .844 .085 0 0
+      .128 .429 .043 0 0
+      10   -10  7  .58 0" result="green"/>
+   <feBlend in="green" in2="SourceGraphic" result="lit"/>
+   <!-- The small guide tile needs more light in the faint beams. Leave bright peaks alone. -->
+   <feColorMatrix in="lit" type="matrix" values="
+      1  0   0 0 0
+      0  1   0 0 0
+      0  0   1 0 0
+      0 -2.3 0 1 0" result="fillLight"/>
+   <feBlend in="lit" in2="fillLight" mode="screen" result="tileLight"/>
+   <feImage href="assets/hero/order-ray-mask-r15.svg" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="beams"/>
+   <feComposite id="beam-clip" in="lit" in2="beams" operator="in" result="rays"/>
+   <feBlend in="rays" in2="graphite"/>
+  </filter>
+ </defs>
+</svg>
+<div class="phone"><div class="screen">
+<img class="wallpaper" src="assets/hero/order-rays-r06.png" width="850" height="1850" alt="">
 <img class="status" src="assets/hero/order-iphone-status.png?v=silver-aligned" width="1320" height="186" alt="">
 <nav aria-label="Order progress"><h1 class="order-heading" tabindex="-1">Order cards</h1><div class="progress" role="img"><i></i><i></i><i></i><i></i></div></nav>
 <main><h2 id="title" tabindex="-1" hidden></h2>
 <form id="order">
 <section>
-<fieldset aria-label="Delivery method"><div class="choices"><label class="choice">International UPS<input type="radio" name="delivery" value="International UPS" checked></label><label class="choice">EU locker<input type="radio" name="delivery" value="EU locker"></label></div></fieldset>
-<div class="entry-fields fields"><label data-ups><span>Recipient</span><input name="recipient" autocomplete="name" placeholder="Full name" required></label>
-<label data-ups><span>City</span><input name="city" placeholder="City name" autocomplete="address-level2" required></label>
-<label data-locker><span>Country</span><input name="country" placeholder="Country name" autocomplete="country-name" required></label>
-<label data-locker><span>Postal code</span><input name="postal" placeholder="ZIP or postal code" autocomplete="postal-code" required></label></div>
-<label class="referral"><span>Referral code (optional)</span><input name="referral" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+<fieldset aria-label="Delivery method">
+ <div class="choices">
+  <svg class="delivery-lens" viewBox="0 0 870 186" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+   <defs>
+    <filter id="delivery-rays" filterUnits="userSpaceOnUse" x="-52" y="-127" width="974" height="440" color-interpolation-filters="sRGB">
+     <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="frost"/>
+     <feImage x="0" y="0" width="870" height="186" preserveAspectRatio="none" result="profile"/>
+     <feDisplacementMap in="frost" in2="profile" xChannelSelector="R" yChannelSelector="G" scale="500"/>
+     <feGaussianBlur stdDeviation="4.5"/>
+     <feComposite in2="profile" operator="in" result="edge"/>
+     <feMerge><feMergeNode in="frost"/><feMergeNode in="edge"/></feMerge>
+     <feGaussianBlur stdDeviation="1.25" result="glass"/>
+     <!-- Frost the selected pill independently so it cannot pull the rim into the centre. -->
+     <feGaussianBlur in="frost" stdDeviation="23" result="soft"/>
+     <feImage x="0" y="0" width="870" height="186" preserveAspectRatio="none" result="selection"/>
+     <feComposite in="soft" in2="selection" operator="in"/>
+     <feComposite in2="glass" operator="over"/>
+    </filter>
+   </defs>
+   <g filter="url(#delivery-rays)"><image preserveAspectRatio="none"/></g>
+  </svg>
+  <label class="choice">
+   <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M3.5 17H2V6a1 1 0 0 1 1-1h11v12H8.5M14 8h4l4 5v4h-1.5m-5 0H14"/>
+    <circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/>
+   </svg>
+   International UPS<input type="radio" name="delivery" value="International UPS" checked>
+  </label>
+  <label class="choice">
+   <svg viewBox="0 0 24 24" aria-hidden="true">
+    <g id="locker-icon"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M4 12h16M8 7.25h1m-1 9.5h1"/></g>
+   </svg>
+   EU locker<input type="radio" name="delivery" value="EU locker">
+  </label>
+ </div>
+</fieldset>
+<div class="entry-fields fields">
+ <label data-ups>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 20.5C4 17 7 15 12 15s8 2 8 5.5"/></svg>
+  <span>Recipient</span><input name="recipient" autocomplete="name" placeholder="Full name" required>
+ </label>
+ <label data-ups>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11.5-8 11.5S4 15 4 10a8 8 0 0 1 16 0Z"/><circle class="accent" cx="12" cy="10" r="2.7"/></svg>
+  <span>City</span><input name="city" placeholder="City name" autocomplete="address-level2" required>
+ </label>
+ <label data-locker>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/></svg>
+  <span>Country</span><input name="country" placeholder="Country name" autocomplete="country-name" required>
+ </label>
+ <label data-locker>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3 6 21M18 3l-4 18"/><path class="accent" d="M4 8h17M3 16h17"/></svg>
+  <span>Postal code</span><input name="postal" placeholder="ZIP or postal code" autocomplete="postal-code" required>
+ </label>
+</div>
+<label class="referral">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h7l9 9a2 2 0 0 1 0 2.8L15 21a2 2 0 0 1-2.8 0L3 12Z"/><circle class="accent" cx="8.4" cy="8.4" r="1.2"/></svg>
+ <span>Referral code</span><input name="referral" placeholder="Optional" autocomplete="off" autocapitalize="none" spellcheck="false">
+</label>
 <div class="order-stage"><div class="art">
  <svg class="card" viewBox="0 0 982 622" role="img" aria-label="Graphite Goblin card">
   <defs><image id="graphite-face" href="assets/hero/portrait-wallet-clean-seat-Original.png" width="622" height="982"/></defs>
@@ -132,21 +222,41 @@ main:has(#order section:first-child:not([hidden])) {padding-top:2cqw}
   </g>
  </svg>
 </div>
-<div class="product"><strong>Goblin Black MC</strong><div class="amount">$350<span>.00</span></div><small><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 12H2.8A1.8 1.8 0 0 1 1 10.2V5.8A1.8 1.8 0 0 1 2.8 4H13"/><rect x="5" y="7" width="13.5" height="9" rx="2"/></svg>Physical + virtual</small></div></div>
+<div class="product"><strong>Goblin Black MC</strong><div class="amount">$350.00 <span>USD</span></div><small><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 12H2.8A1.8 1.8 0 0 1 1 10.2V5.8A1.8 1.8 0 0 1 2.8 4H13"/><rect x="5" y="7" width="13.5" height="9" rx="2"/></svg>Physical + virtual</small></div></div>
 
 </section>
 <section hidden><div class="fields">
-
-<label data-ups><span>Street address</span><input name="street" autocomplete="street-address" placeholder="Street, number, apartment" required></label>
-
-<label data-ups><span>State / province</span><input name="region" placeholder="Optional" autocomplete="address-level1"></label>
-<label data-locker><span>Locker ID or address</span><input name="locker" placeholder="Locker code or street address" required></label>
-
+ <label data-ups>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/section/iphone/glyphs.svg#home"/></svg>
+  <span>Street address</span><input name="street" autocomplete="street-address" placeholder="Street, number, apartment" required>
+ </label>
+ <label data-ups>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path class="accent" d="M9 3v15m6-12v15"/></svg>
+  <span>State / province</span><input name="region" placeholder="Optional" autocomplete="address-level1">
+ </label>
+ <label data-locker>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#locker-icon"/></svg>
+  <span>Locker ID or address</span><input name="locker" placeholder="Locker code or street address" required>
+ </label>
 </div></section>
-<section hidden><div class="fields">
-<label><span>Phone</span><input type="tel" name="phone" autocomplete="tel" placeholder="+1 555 0123" required></label>
-<label><span>Contact</span><input name="contact" placeholder="Email, Telegram or SimpleX" required></label>
-</div><div class="pay-block"><div class="fields"><label><span>Payment method</span><select name="coin" required><option value="">Select coin</option></select></label></div></div></section>
+<section hidden>
+ <div class="fields">
+  <label>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path class="accent" d="M10 18.5h4"/></svg>
+   <span>Phone</span><input type="tel" name="phone" autocomplete="tel" placeholder="+1 555 0123" required>
+  </label>
+  <label>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 7 7.5 5.5a2.5 2.5 0 0 0 3 0L21 7"/></svg>
+   <span>Contact</span><input name="contact" placeholder="Email, Telegram or SimpleX" required>
+  </label>
+ </div>
+ <div class="fields pay-block">
+  <label>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/section/iphone/glyphs.svg#card-deck"/></svg>
+   <span>Payment method</span><select name="coin" required><option value="">Select coin</option></select>
+  </label>
+ </div>
+</section>
 <section hidden><h2>Goblin Black MC</h2><div class="summary" id="summary"></div></section>
 </form></main>
 <footer><div class="cost" hidden><span>Base price</span><strong>$350</strong></div><div class="actions"><button type="submit" form="order" id="next">Continue</button></div><div class="home" aria-hidden="true"></div></footer>
@@ -154,6 +264,7 @@ main:has(#order section:first-child:not([hidden])) {padding-top:2cqw}
 <script>
 if(new URLSearchParams(location.search).has('card-embed')){
  document.documentElement.dataset.cardEmbed='';
+ document.getElementById('beam-clip').setAttribute('in','tileLight');
  document.querySelector('[name=recipient]').value='Alex Morgan';
  document.querySelector('[name=city]').value='Portland';
 }
@@ -199,4 +310,84 @@ function render(focus=true){
 form.addEventListener('change',e=>{if(e.target.name==='delivery')render(false)});
 form.addEventListener('submit',event=>{event.preventDefault();step=(step+1)%steps.length;render()});
 render(false);
+
+// The glass profile is fixed in the slider's 870 × 186 coordinate system.
+function mapRayEdges(filter){
+ const mask=filter.querySelector('feImage[result="profile"]');
+ const map=document.createElement('canvas');
+ map.width=mask.width.baseVal.value;
+ map.height=mask.height.baseVal.value;
+ const ctx=map.getContext('2d');
+ const {width,height}=map;
+ const offsets=ctx.createImageData(width,height);
+ const encode=255/filter.querySelector('feDisplacementMap').scale.baseVal;
+ const radius=height/2, rim=height/3, peak=14;
+ // The main ray crosses this crop of order-rays-r06 at x≈319 on top and x≈698 below.
+ const entry=319, slope=2.04;
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+   const u=x+.5, v=y+.5;
+   const px=u-Math.max(radius,Math.min(width-radius,u)), py=v-radius;
+   const distance=Math.hypot(px,py), depth=radius-distance;
+   if(depth<0||depth>=rim)continue;
+
+   // Keep the fold near the edge. The longer return stops at the middle third.
+   const taper=Math.max(0,(depth-peak)/(rim-peak));
+   const strength=depth<peak?1-(1-depth/peak)**2:(1-taper*taper)**2;
+   const dy=-py/distance*63*strength;
+   const dx=-px/distance*42*Math.tanh(63*strength/42);
+
+   // Compress across the refracted ray, tapering toward the curved ends.
+   // Its light and dark values both come from the same blurred wallpaper.
+   const across=u-(entry+slope*(v+dy));
+   const end=Math.min(1,Math.min(u,width-u)/180);
+   const focus=2.27*strength*end*end*(3-2*end);
+   const squeeze=focus*across/(1+(across/152)**2);
+   const i=4*(y*width+x);
+   offsets.data[i]=127.5+encode*(dx+Math.max(-u,Math.min(width-u,squeeze)));
+   offsets.data[i+1]=127.5+encode*dy;
+   // Fade into the unshifted frost, avoiding any residual 8-bit offset.
+   offsets.data[i+3]=255*(1-taper*taper*(3-2*taper));
+ }
+ ctx.putImageData(offsets,0,0);
+ mask.setAttribute('href',map.toDataURL());
+}
+
+function mountDeliveryLens(){
+ const wallpaper=document.querySelector('.wallpaper');
+ const lens=document.querySelector('.delivery-lens');
+ const source=lens.querySelector('image');
+ const {width,height}=lens.viewBox.baseVal;
+ mapRayEdges(lens.querySelector('#delivery-rays'));
+ source.setAttribute('href',wallpaper.src);
+ // Blur just the glass under the selected pill. Its icon and label stay sharp.
+ const selection=lens.querySelector('feImage[result="selection"]');
+ const panel=document.createElement('canvas');
+ panel.width=width; panel.height=height;
+ const ctx=panel.getContext('2d');
+ function selectPanel(box){
+   const rect=form.querySelector('.choice:has(:checked)').getBoundingClientRect();
+   const sx=width/box.width,sy=height/box.height;
+   ctx.clearRect(0,0,width,height);
+   ctx.beginPath();
+   ctx.roundRect((rect.left-box.left)*sx,(rect.top-box.top)*sy,
+     rect.width*sx,rect.height*sy,rect.height*sy/2);
+   ctx.fill();
+   selection.setAttribute('href',panel.toDataURL());
+ }
+ function align(){
+   const box=lens.getBoundingClientRect(),bg=wallpaper.getBoundingClientRect();
+   if(!box.width||!box.height)return;
+   selectPanel(box);
+   source.setAttribute('x',(bg.left-box.left)*width/box.width);
+   source.setAttribute('y',(bg.top-box.top)*height/box.height);
+   source.setAttribute('width',bg.width*width/box.width);
+   source.setAttribute('height',bg.height*height/box.height);
+ }
+ form.addEventListener('change',e=>{if(e.target.name==='delivery')align()});
+ const observer=new ResizeObserver(align);
+ observer.observe(lens);
+ observer.observe(wallpaper);
+ align();
+}
+mountDeliveryLens();
 </script></body></html>

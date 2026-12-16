@@ -33,8 +33,6 @@ import { createDashboardWallet } from './dashboard-wallet.js';
   const activity = mobileArt.querySelector('.ip-activity');
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
 
-  // Pixel bounds in the reference artwork, measured inside the application area.
-  const sidebar = { width:579, height:338, security:[13,136,77,14] };
   let topic = null;
   let irisFrame = 0;
   let focusShape = null;
@@ -58,13 +56,8 @@ import { createDashboardWallet } from './dashboard-wallet.js';
       const w = Math.min(width - 2*inset, 226);
       return { x:(width - w)/2, y:clamp(height*.27, 8, height-note.offsetHeight-74), w, h:55 };
     }
-    let aperture;
-    if (topic === 'codes') aperture = boundsInScreen(codeTarget);
-    else if (topic === 'deposit') aperture = boundsInScreen(activity.querySelector('[data-phone-target="deposit"]'));
-    else {
-      const [x,y,w,h] = sidebar.security;
-      aperture = {x:width*x/sidebar.width,y:height*y/sidebar.height,w:width*w/sidebar.width,h:height*h/sidebar.height};
-    }
+    const anchor = topic === 'codes' ? codeTarget : mobileArt.querySelector('[data-phone-target="'+topic+'"]');
+    const aperture = boundsInScreen(anchor);
     const {w:scaledWidth,h:scaledHeight} = aperture;
     const visibleLeft = Math.max(inset, aperture.x);
     const visibleRight = Math.min(width-inset, aperture.x+scaledWidth);
@@ -107,10 +100,14 @@ import { createDashboardWallet } from './dashboard-wallet.js';
 
     // Store the last painted shape in display-relative coordinates so an interrupted
     // transition or a resized mockup can continue from the visible aperture.
-    const padX = atCode ? 10 : clamp(box.h*.4,12,26);
+    const atSettings = topic === 'security' && !mobile.matches;
+    const padX = atSettings ? 0 : atCode ? 10 : clamp(box.h*.4,12,26);
     const padY = atCode ? 7 : 8;
     const w = box.w+2*padX, h = box.h+2*padY;
-    const end = {
+    // The iPhone shortcut is drawn above the laptop. Leave the app underneath blurred.
+    const end = topic === 'phone' && !mobile.matches ? {
+      x:.5, y:(box.y+box.h/2)/height, w:0, h:0, rx:0, ry:0
+    } : {
       x:(box.x-padX)/width, y:(box.y-padY)/height, w:w/width, h:h/height,
       rx:Math.min(w/2,h*(atCode ? .55 : .9))/width, ry:h/2/height
     };
@@ -147,12 +144,15 @@ import { createDashboardWallet } from './dashboard-wallet.js';
     const aboveEnd = box.y-gap, belowStart = box.y+box.h+gap;
     const roomAbove = Math.max(0,Math.min(aboveEnd,visibleBottom)-visibleTop);
     const roomBelow = Math.max(0,visibleBottom-Math.max(belowStart,visibleTop));
-    const above = roomAbove === roomBelow ? aboveEnd-minTop > bottom-belowStart : roomAbove > roomBelow;
-    // Keep the gap even when only a sliver of the mockup is visible.
+    const preferAbove = roomAbove === roomBelow ? aboveEnd-minTop > bottom-belowStart : roomAbove > roomBelow;
+    // A partly scrolled laptop can have more visible space on the side that crosses the bezel.
+    const fitsAbove = aboveEnd - minTop >= noteH;
+    const fitsBelow = bottom - belowStart >= noteH;
+    const above = !mobile.matches && fitsAbove !== fitsBelow ? fitsAbove : preferAbove;
     const y = above
       ? Math.min(aboveEnd-noteH,Math.max(minTop,visibleBottom-noteH))
       : Math.max(belowStart,Math.min(bottom-noteH,visibleTop));
-    const x = mobile.matches ? box.x+(box.w-noteW)/2 : box.x;
+    const x = mobile.matches || topic === 'phone' ? box.x+(box.w-noteW)/2 : box.x;
     note.style.left = clamp(x,inset,bounds.width-inset-noteW)+'px';
     note.style.top = y+'px';
   }
@@ -174,7 +174,11 @@ import { createDashboardWallet } from './dashboard-wallet.js';
 
   function arrange() {
     const parent = mobile.matches ? mobileDisplay : device;
-    if (screen.parentElement !== parent) parent.append(screen);
+    if (screen.parentElement !== parent) {
+      const focused = screen.contains(document.activeElement) ? document.activeElement : null;
+      parent.append(screen);
+      focused?.focus({preventScroll:true});
+    }
 
     if (mobile.matches) { arrangePhone(); return; }
     const bounds = screen.getBoundingClientRect();
@@ -186,6 +190,13 @@ import { createDashboardWallet } from './dashboard-wallet.js';
     position(topic === 'phone' ? phone : target, box.x, box.y, box.w, box.h);
     // Keep the artwork sharp at its own size, independently of its larger tap target.
     const aperture = focusArea(box.aperture || box,width,height);
+    if (topic === 'security') {
+      // Place the note next to Settings, aligned to the first column beside the sidebar.
+      const overview = boundsInScreen(mobileArt.querySelector('.wallet-overview'));
+      note.style.left = overview.x+'px';
+      note.style.top = clamp(aperture.y+(aperture.h-note.offsetHeight)/2,8,height-note.offsetHeight-8)+'px';
+      return;
+    }
     placeNote(aperture,bounds,8);
   }
 

@@ -1,10 +1,39 @@
 const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const digits = '0123456789';
 const symbols = '#%&@!?=+~^*/|<>:$';
+const frameMs = 1000 / 60;
 const shuffleTickMs = 110;
 const shuffleEndMs = 2 * shuffleTickMs;
 const resizeEndMs = shuffleEndMs + 140;
-const stateIntervalMs = 75;
+export const switchDurationMs = 1050;
+export const trimMs = 150;
+const holdMs = 60;
+
+const peakTime = 0.45;
+const rampSteepness = 3.4;
+const rampRange = Math.tanh(rampSteepness);
+
+export function easedProgress(timeFraction) {
+  // Join the two ramps at their shared peak velocity.
+  const braking = timeFraction > peakTime;
+  const span = braking ? 1 - peakTime : peakTime;
+  const t = (braking ? 1 - timeFraction : timeFraction) / span;
+  const ramp = 1 - Math.tanh(rampSteepness * (1 - t)) / rampRange;
+  const distance = span * (0.4 * t + 0.6 * ramp);
+  return braking ? 1 - distance : distance;
+}
+
+export function cueTime(progress) {
+  // Find the closest millisecond on the same curve used for Daily.
+  let low = 0;
+  let high = switchDurationMs;
+  while (high - low > 0.25) {
+    const mid = (low + high) / 2;
+    if (easedProgress(mid / switchDurationMs) < progress) low = mid;
+    else high = mid;
+  }
+  return Math.round((low + high) / 2);
+}
 
 // One sequence per physical slot, checked together with the other slots at each change.
 const switchGlyphs = {
@@ -20,7 +49,7 @@ const leadingSlotByCue = {
   '$500→No': {1:0, 2:0, 3:2, 4:0, 5:0}
 };
 
-// Keep the closing percentage legible as a whole word while progressively locking its suffix.
+// The recorded fee frames provide the glyphs and advances for each slot.
 const feeEnding = [
   [450, '89.6%', 1], [500, '67.3%', 1], [550, '49.8%', 1],
   [567, '36.5%', 3], [633, '11.5%', 4], [667, '+1.5%', 4], [700, '≈1.5%', 5]
@@ -45,12 +74,12 @@ export function applyFeeGlyphs(model) {
   }
 }
 
-export function scramble(slot, char) {
-  slot.dataset.glyph = randomGlyph(char, slot.dataset.glyph || '');
+export function scramble(slot, char, alphabet) {
+  slot.dataset.glyph = randomGlyph(char, slot.dataset.glyph || '', alphabet);
 }
 
-function randomGlyph(char, previous) {
-  const alphabet = /\d/.test(char) ? digits : /[a-z]/i.test(char) ? letters : symbols;
+export function randomGlyph(char, previous, alphabet) {
+  alphabet ??= /\d/.test(char) ? digits : /[a-z]/i.test(char) ? letters : symbols;
   const choices = alphabet.replace(char.toUpperCase(), '').replace(previous.toUpperCase(), '');
   const glyph = choices[Math.floor(Math.random() * choices.length)];
   return /[a-z]/.test(char) ? glyph.toLowerCase() : glyph;
@@ -67,7 +96,7 @@ export function recordSwitch(from, to, sourceDuration) {
   let oldCount = from.length;
   let oldTick = -1;
   for (let frame = 0; ; frame++) {
-    const at = Math.min(sourceDuration, Math.round(frame * 1000 / 60));
+    const at = Math.min(sourceDuration, Math.round(frame * frameMs));
     if (fee && at >= Math.round(sourceDuration * feeEndingStart / 700)) break;
     const difference = to.length - from.length;
     const resize = Math.max(0, Math.min(1, (at - shuffleEndMs) / (resizeEndMs - shuffleEndMs)));
@@ -113,7 +142,7 @@ export function recordSwitch(from, to, sourceDuration) {
       });
     }
   }
-  // All three tracks have 13 intermediate frames on the same 75 ms clock.
+  // Schedule each state when the eased clock reaches its share of the sequence.
   const cues = [...new Set(rows.flatMap(row => row.slice(1).map(event => event.at)))].sort((a, b) => a - b);
   const beats = new Map();
   const earlySlots = new Map();
@@ -124,28 +153,58 @@ export function recordSwitch(from, to, sourceDuration) {
       earlySlots.set(cue, leadingSlot);
       beat++;
     }
-    beats.set(cue, beat++ * stateIntervalMs);
+    beats.set(cue, beat++);
   });
-  const duration = beats.get(cues.at(-1)) ?? 0;
-  const resizeAt = beats.get(cues.find(cue => cue > shuffleEndMs));
-  const feeEndingAt = fee ? beats.get(Math.round(sourceDuration * feeEndingStart / 700)) : undefined;
+  const lastBeat = beats.get(cues.at(-1));
+  const times = Array.from({length:lastBeat + 1}, (_, i) => cueTime(i / lastBeat));
+  const reverseCues = Object.fromEntries(times.map((at, i) => [at, times[lastBeat - i]]));
+  const timeAt = (cue, early = false) => times[beats.get(cue) - Number(early)];
+  const resizeAt = timeAt(cues.find(cue => cue > shuffleEndMs));
+  const feeEndingAt = fee ? timeAt(Math.round(sourceDuration * feeEndingStart / 700)) : undefined;
   for (const [slot, row] of rows.entries()) {
     for (const event of row) {
       if (event.at >= 0) {
         const early = earlySlots.get(event.at) === slot;
-        event.at = beats.get(event.at) - (early ? stateIntervalMs : 0);
+        event.at = timeAt(event.at, early);
       }
     }
   }
-  return { from, to, duration, rows, resizeAt, feeEndingAt };
+  return { from, to, duration:switchDurationMs, rows, resizeAt, feeEndingAt, reverseCues };
 }
 
-export function playbackRows(model, reverse) {
-  return model.rows.map(row => {
-    if (!reverse) return row.map(event => ({ at:event.at, event }));
-    return row.map((event, i) => ({
-      at:i === row.length - 1 ? -leadIn : model.duration - row[i+1].at,
-      event
-    })).reverse();
+// While shortening, retain the outer signs of the fee and the middle of the
+// ATM amount. The other outgoing characters have no replacement to wait for.
+export function retainedSlots(count, target) {
+  if (count > target.length && target === '0%') return [0, count - 1];
+  if (count > target.length && target === 'No') return [1, 2];
+  return Array.from({length:target.length}, (_, i) => i);
+}
+
+export function playbackRows(model, reverse, sourceLength = (reverse ? model.to : model.from).length) {
+  const target = reverse ? model.from : model.to;
+  // Clear surplus characters before the first replacement, never at the final frame.
+  const trim = sourceLength > target.length ? trimMs : 0;
+  const ticks = model.rows.slice(0, target.length).reduce((sum, row) => sum + row.length - 2, 0);
+  const available = model.duration - trim - holdMs * (target.length - 1);
+  let start = trim;
+  return model.rows.map((row, slot) => {
+    const steps = reverse ? row.map((event, i) => ({
+      at:i === row.length - 1 ? -leadIn : model.reverseCues[row[i + 1].at], event
+    })).reverse() : row.map(event => ({ at:event.at, event }));
+
+    if (slot >= target.length) return [steps[0], { at:trim, event:steps.at(-1).event }];
+    const first = steps[1].at;
+    const last = steps.at(-1).at;
+    const count = steps.length - 2;
+    // Give even short sequences time to read without speeding up the denser ones.
+    const span = available * (0.7 * count / ticks + 0.3 / target.length);
+    const gap = Math.min(frameMs, span / count);
+    // Use the original eased cue spacing for any time left after the minimum gaps.
+    for (let i = 1; i < steps.length; i++) {
+      const progress = (steps[i].at - first) / (last - first);
+      steps[i].at = Math.round(start + (i - 1) * gap + progress * (span - count * gap));
+    }
+    start += span + holdMs;
+    return steps;
   });
 }

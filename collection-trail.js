@@ -5,14 +5,42 @@
   layer.className = 'collection-trail';
   layer.setAttribute('aria-hidden', 'true');
   const cells = new Map();
-  const size = 16;
+  const dots = new Map();
+  let size = 16, minRadius = 1, preview = false, opacity = .18;
   let previous;
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   let reach, maxRadius, pullScale, smoothing, fadeTime, damping, frequency;
+  function clearCanvas() {
+    if (!ctx) return;
+    ctx.save();
+    ctx.resetTransform();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
+  }
+  function resetGrid() {
+    previous = undefined;
+    dots.clear();
+    clearCanvas();
+    for (const fade of cells.values()) {
+      fade.effect.target.remove();
+      fade.cancel();
+    }
+    cells.clear();
+  }
   function readSettings() {
+    const oldSize = size, oldRadius = maxRadius, oldOpacity = opacity, wasPreview = preview;
+    const pitch = Number(panel.dataset.revealPitch);
+    const diameter = Number(panel.dataset.revealDiameter);
+    const alpha = Number(panel.dataset.revealOpacity);
+    preview = pitch >= 1 && Number.isFinite(pitch) && diameter > 0 && diameter <= pitch;
+    opacity = preview && alpha >= 0 && alpha <= 1 ? alpha : .18;
+    size = preview ? pitch : 16;
+    maxRadius = (preview ? diameter : Number(panel.dataset.diameter ?? 14.4)) / 2;
+    minRadius = preview ? Math.min(1, diameter / 14.4) : 1;
+    if (wasPreview !== preview || oldSize !== size || (preview && oldRadius !== maxRadius)
+        || (cells.size && oldOpacity !== opacity)) resetGrid();
     reach = Number(panel.dataset.radius ?? 169);
-    maxRadius = Number(panel.dataset.diameter ?? 14.4) / 2;
     pullScale = Number(panel.dataset.pull ?? 80) / 100;
     smoothing = Number(panel.dataset.smoothing ?? 100);
     fadeTime = Number(panel.dataset.fade ?? 240);
@@ -23,23 +51,27 @@
     if (center) wake();
   }
   let center, target, frame = 0, lastTime;
-  const dots = new Map();
   function sampleField() {
     const core = Math.max(size / 2, reach * .23);
-    for (let y = Math.floor((center.y-reach)/size)*size+size/2; y < center.y+reach; y += size) {
-      for (let x = Math.floor((center.x-reach)/size)*size+size/2; x < center.x+reach; x += size) {
+    // Use integer indices for stable keys even with fractional grid spacing.
+    const left = Math.floor((center.x-reach)/size), right = Math.floor((center.x+reach)/size);
+    const top = Math.floor((center.y-reach)/size), bottom = Math.floor((center.y+reach)/size);
+    for (let row = top; row <= bottom; row++) {
+      const y = (row+.5)*size;
+      for (let col = left; col <= right; col++) {
+        const x = (col+.5)*size;
         const dx = center.x-x, dy = center.y-y;
-        const distance = Math.hypot(dx,dy);
+        const distance = Math.sqrt(dx*dx + dy*dy);
         if (distance >= reach) continue;
         const t = Math.min(1,(reach-distance)/(reach-core));
         const profile = t*t*(3-2*t);
-        const key = x + ',' + y;
+        const key = (row << 16) | (col & 0xffff);
         let dot = dots.get(key);
         if (!dot) {
           dot = {x,y,weight:0,ox:0,oy:0};
           dots.set(key,dot);
         }
-        const room = size/2 - (1+(maxRadius-1)*profile);
+        const room = size/2 - (minRadius+(maxRadius-minRadius)*profile);
         const attraction = 3.5*Math.sqrt(profile)*(1-profile)**2;
         const shift = distance ? Math.min(distance,room*Math.min(1,pullScale*attraction))/distance : 0;
         dot.goal = profile;
@@ -51,8 +83,14 @@
   function paintDots(now, dt) {
     let moving = false;
     const ease = 1-Math.exp(-dt/smoothing);
+    // Clearing individual fractional cells can erase the edge of a neighbour.
+    if (preview) clearCanvas();
+    // At 1px pitch the field holds ~90k dots. Batch dense grids by the
+    // available 8-bit alpha levels, retaining each dot's radius and motion.
+    const levels = Math.max(1, Math.round(opacity * 255));
+    const batches = preview && size < 6 ? new Array(levels + 1) : null;
     for (const [key,dot] of dots) {
-      ctx.clearRect(dot.x-size/2,dot.y-size/2,size,size);
+      if (!preview) ctx.clearRect(dot.x-size/2,dot.y-size/2,size,size);
       if (dot.goal > 0) {
         dot.release = null;
         dot.weight += (dot.goal-dot.weight)*ease;
@@ -75,13 +113,30 @@
         dot.weight = dot.release.weight*(1-age/fadeTime)**2;
         moving = true;
       }
-      const radius = 1+(maxRadius-1)*dot.weight;
-      const displacement = Math.hypot(dot.ox,dot.oy);
+      const radius = minRadius+(maxRadius-minRadius)*dot.weight;
+      const displacement = Math.sqrt(dot.ox*dot.ox+dot.oy*dot.oy);
       const limit = displacement ? Math.min(1,(size/2-radius)/displacement) : 1;
-      ctx.fillStyle = 'rgba(181,202,190,' + .18*dot.weight + ')';
+      const x = dot.x+dot.ox*limit, y = dot.y+dot.oy*limit;
+      if (batches) {
+        const alpha = Math.round(levels * dot.weight);
+        if (!alpha) continue;
+        const path = batches[alpha] ??= new Path2D();
+        path.moveTo(x+radius,y);
+        path.arc(x,y,radius,0,2*Math.PI);
+        continue;
+      }
+      ctx.fillStyle = 'rgba(181,202,190,' + opacity*dot.weight + ')';
       ctx.beginPath();
-      ctx.arc(dot.x+dot.ox*limit,dot.y+dot.oy*limit,radius,0,2*Math.PI);
+      ctx.arc(x,y,radius,0,2*Math.PI);
       ctx.fill();
+    }
+    if (batches) {
+      ctx.fillStyle = '#b5cabe';
+      batches.forEach((path, alpha) => {
+        ctx.globalAlpha = opacity * alpha / levels;
+        ctx.fill(path);
+      });
+      ctx.globalAlpha = 1;
     }
     return moving;
   }
@@ -121,21 +176,24 @@
     const key = x + ',' + y;
     const existing = cells.get(key);
     const cell = existing?.effect.target || document.createElement('i');
-    let opacity = 0, transform = 'scale(0.08)';
+    const peak = preview ? 2*maxRadius/size : .84;
+    const idle = 'scale(' + Math.min(.08, peak * .1) + ')';
+    let initialOpacity = 0, transform = idle;
     if (existing) {
       const current = getComputedStyle(cell);
-      opacity = Number(current.opacity);
+      initialOpacity = Number(current.opacity);
       transform = current.transform;
       existing.cancel();
     } else {
       cell.style.left = x * size + 'px';
       cell.style.top = y * size + 'px';
+      if (preview) cell.style.width = cell.style.height = size + 'px';
       layer.append(cell);
     }
     const fade = cell.animate([
-      {opacity, transform, easing:'cubic-bezier(.22,.68,.32,1)'},
-      {opacity:0.15, transform:'scale(.84)', offset:.24, easing:'cubic-bezier(.38,0,.55,1)'},
-      {opacity:0, transform:'scale(.08)'}
+      {opacity:initialOpacity, transform, easing:'cubic-bezier(.22,.68,.32,1)'},
+      {opacity:preview ? opacity : .15, transform:'scale('+peak+')', offset:.24, easing:'cubic-bezier(.38,0,.55,1)'},
+      {opacity:0, transform:idle}
     ], {duration:260, fill:'forwards'});
     cells.set(key, fade);
     fade.onfinish = () => {
@@ -179,10 +237,8 @@
   function sync() {
     cancelAnimationFrame(frame);
     frame = 0;
-    target = center = previous = null;
-    dots.clear();
-    for (const fade of cells.values()) fade.cancel();
-    cells.clear();
+    target = center = null;
+    resetGrid();
     layer.replaceChildren();
     observer.disconnect();
     if (enabled.matches) {
@@ -208,6 +264,7 @@
   enabled.addEventListener('change', sync);
   panel.addEventListener('goblin-cursor-effect', sync);
   panel.addEventListener('goblin-radial-settings', readSettings);
+  panel.addEventListener('goblin-reveal-grid', readSettings);
   readSettings();
   sync();
 })();
