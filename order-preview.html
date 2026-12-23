@@ -1,393 +1,70 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-release="dde59cd5d8e6aad3b849feeb5ca076b8" data-root="./">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Order your cards · Goblin Cards preview</title>
-<link rel="stylesheet" href="brand.css">
-<style>
-/* Use the same local faces, optical margins and screen-relative type as the wallet. */
-@font-face {font-family:"Mockup SF UI";src:local("SF UI Display Medium"),local("SFUIDisplay-Medium");font-weight:400 500}
-@font-face {font-family:"Mockup SF UI";src:local("SF UI Display Semibold"),local("SFUIDisplay-Semibold");font-weight:600}
-@font-face {font-family:"Mockup SF UI";src:local("SF UI Display Bold"),local("SFUIDisplay-Bold");font-weight:650 900}
-* {box-sizing:border-box}
-html {color-scheme:dark}
-body {margin:0;min-height:100svh;display:grid;place-items:center;background:#141415}
-.phone {position:relative;container-type:inline-size;width:min(96vw,410px,46svh);aspect-ratio:1440/2988}
-.phone::after {content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:url("assets/hero/order-iphone-17-pro-max-silver.webp") center/contain no-repeat}
-.screen {
-  --wallet-panel:#111111;--wallet-accent:#00fa58;--wallet-muted:#a4a6aa;--edge:5.25cqw;
-  position:absolute;inset:2.008032% 4.166667%;border-radius:12.916667cqw;overflow:hidden;
-  display:flex;flex-direction:column;container-type:inline-size;
-  isolation:isolate;color:#f3f4f4;color-scheme:dark;
-  background:#000;
-  font:500 3.55cqw/1.25 -apple-system,BlinkMacSystemFont,"SF Pro Text","Mockup SF UI",system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased;
-}
-.wallpaper,.delivery-lens image {filter:url(#ray-color) brightness(90%)}
-.wallpaper {
-  position:absolute;top:0;left:0;width:100%;height:auto;z-index:-1;pointer-events:none;
-  mask-image:linear-gradient(to bottom,#000 33%,#000000f4 37%,#000000d7 41%,#000000a8 45%,
-    #00000075 49%,#00000043 53%,#0000001b 57%,#00000006 61%,transparent 65%);
-}
-html[data-card-embed],html[data-card-embed] body {background:transparent;overflow:hidden;color-scheme:normal}
-html[data-card-embed] .phone {width:100vw}
-[hidden] {display:none!important}
-input,select,button,h1,h2 {font:inherit;color:inherit}
-:focus-visible {outline:2px solid var(--wallet-accent);outline-offset:1px}
-.status {display:block;width:100%;height:auto;flex:none;position:relative;top:.45cqw}
-nav {display:flex;flex:none;align-items:center;justify-content:space-between;padding:1.5cqw var(--edge) 0;height:11.1cqw}
-.order-heading {margin:0;font-size:7.2cqw;font-weight:700;line-height:1;letter-spacing:-.045em;color:#f6f6f5}
-.order-heading:focus,#title:focus {outline:0}
-.progress {display:flex;gap:1.3cqw}
-.progress i {width:4.7cqw;height:1.15cqw;background:#393a3e;border-radius:1cqw}
-.progress .done {background:var(--wallet-accent)}
-main {display:flex;flex:1;flex-direction:column;min-height:0;padding:5.5cqw var(--edge) 0}
-#order,section {display:flex;flex:1;min-height:0;flex-direction:column}
-section {overflow-y:auto;scrollbar-width:thin;scrollbar-color:#404145 transparent;overscroll-behavior:contain}
-#title {font-size:6cqw;font-weight:650;letter-spacing:-.035em;margin:2cqw 0 4.5cqw}
-h2 {font-size:4.3cqw;font-weight:600;margin:0 0 2.4cqw}
-fieldset {border:0;margin:0 0 4cqw;padding:0;min-width:0}
-svg:not(.card,.delivery-lens) {display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-/* Only the wallpaper is refracted. Controls sit on top of the glass. */
-.choices {
-  position:relative;isolation:isolate;display:grid;grid-template-columns:1.15fr 1fr;aspect-ratio:870/186;
-  border-radius:999px;padding:1.26cqw;
-}
-.delivery-lens,.choices::before {
-  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:inherit;
-}
-.delivery-lens {overflow:hidden;z-index:-2}
-.choices::before {
-  content:"";box-sizing:border-box;z-index:-1;
-  background:rgb(60 60 60 / .18);border:.24cqw solid rgb(255 255 255 / .09);
-}
-.choice {
-  display:grid;place-content:center;justify-items:center;gap:1.12cqw;position:relative;
-  border-radius:inherit;color:var(--wallet-muted);font-size:3.65cqw;font-weight:600;letter-spacing:-.015em;line-height:1.16;
-}
-.choice svg {width:7.5cqw;height:7.5cqw}
-.choice input {position:absolute;inset:0;border-radius:inherit;-webkit-tap-highlight-color:transparent;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.choice:has(:checked) {color:var(--wallet-accent);background:rgb(120 120 120 / .18)}
-.choice:has(:focus-visible) {outline:2px solid var(--wallet-accent);outline-offset:-2px}
-
-.fields,.summary,.referral {background:var(--wallet-panel);border-radius:6.7cqw;padding:0 4.5cqw}
-@supports (corner-shape:superellipse(1.54)) {
-  .fields,.summary,.referral {border-radius:8.8cqw;corner-shape:superellipse(1.54)}
-}
-.fields label {display:grid;grid-template-columns:auto minmax(0,1fr);gap:.6cqw 3.2cqw;padding:3.5cqw 0}
-.fields label:not([hidden]) ~ label:not([hidden]),.row + .row {border-top:.25cqw solid #ffffff0f}
-.fields span,.row span {color:var(--wallet-muted);font-size:3.6cqw}
-.fields svg,.referral svg {
-  grid-row:1/3;align-self:center;width:10.4cqw;height:10.4cqw;padding:2.15cqw;
-  border-radius:50%;background:#232323;color:#fff;
-}
-.fields svg .accent,.referral svg .accent {stroke:var(--wallet-accent)}
-.fields input,.fields select,.referral input {
-  min-width:0;width:100%;background:transparent;border:0;padding:0;
-  font-size:4.7cqw;font-weight:600;letter-spacing:-.025em;line-height:1.2;
-}
-.fields select {cursor:pointer}
-.fields select option {background:var(--wallet-panel)}
-input::placeholder {color:var(--wallet-muted);font-weight:500}
-label:focus-within span {color:var(--wallet-accent)}
-.fields :is(input,select):focus-visible,.referral input:focus-visible {outline:0;box-shadow:0 1px var(--wallet-accent)}
-.referral {display:flex;align-items:center;gap:3.2cqw;min-height:16.8cqw;margin-top:3.3cqw;font-size:4.1cqw;font-weight:600;white-space:nowrap}
-.referral svg {flex:none}
-.referral input {text-align:right;font-size:4.1cqw}
-.pay-block {margin-top:4cqw}
-.row {display:flex;align-items:center;justify-content:space-between;gap:2.8cqw;min-height:13.2cqw;padding-block:2cqw}
-.row strong {text-align:right;min-width:0;max-width:68%;font-size:3.9cqw;overflow-wrap:anywhere;font-weight:600}
-
-.order-stage {display:grid;align-content:center;justify-items:center;flex:1;gap:3cqw;padding:4cqw 0 0}
-.card {display:block;width:54cqw;height:auto}
-.product {display:grid;justify-items:center;gap:1.8cqw}
-.product strong {font-size:4.5cqw;font-weight:600;letter-spacing:-.02em}
-.amount {font-weight:650;font-size:12.5cqw;letter-spacing:-.045em;line-height:1.05;font-variant-numeric:tabular-nums}
-.amount span {color:#c4c6c8;font-size:.3em;letter-spacing:0}
-.product small {display:inline-flex;align-items:center;gap:1.3cqw;color:var(--wallet-muted);font-size:3.85cqw}
-.product small svg {width:4.5cqw;height:4.5cqw;stroke-width:1.6;color:var(--wallet-accent)}
-footer {padding:4cqw var(--edge) 0;flex:none}
-.cost {display:flex;justify-content:space-between;align-items:center;margin-bottom:4cqw;color:var(--wallet-muted)}
-.cost strong {font-size:6.5cqw;line-height:1;color:#f3f4f4;letter-spacing:-.035em}
-#next {width:100%;border:0;border-radius:999px;min-height:13.4cqw;cursor:pointer;font-size:4.45cqw;font-weight:650;color:var(--on-accent);background:var(--brand-accent)}
-#next:hover {background:var(--brand-hover)}
-#next:active {background:var(--wallet-accent)}
-.home {width:28cqw;height:1.15cqw;background:#eee;border-radius:3cqw;margin:2.8cqw auto 2.1cqw}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#060606">
+  <title>Private preview — Goblin Cards</title>
+  <link rel="icon" href="./collection-mark.svg">
+  <style>
+    @font-face{font-family:Telegraf;src:url('./fonts/brand/Telegraf-800.woff2') format('woff2');font-weight:800;font-display:swap}
+    @font-face{font-family:Poppins;src:url('./fonts/brand/Poppins-400.woff2') format('woff2');font-weight:400;font-display:swap}
+    *{box-sizing:border-box}
+    :root{color-scheme:dark;background:#060606;color:#fafaf9;font:16px/1.5 Poppins,Arial,sans-serif}
+    body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:42px 24px}
+    main{width:min(100%,410px);text-align:center}
+    main>img{display:block;width:67px;height:auto;margin:0 auto 35px}
+    h1{margin:0;font:800 clamp(36px,8.5vw,49px)/1.08 Telegraf,Arial,sans-serif;letter-spacing:-.045em}
+    p{margin:12px auto 34px;color:#b4b4b3;font-size:15px}
+    html[data-resuming] main>:not(img){display:none}
+    html[data-resuming] main>img{margin:0 auto}
+    .field{display:flex;align-items:center;border:1px solid #414144;border-radius:18px;background:#19191b}
+    input,button{font:inherit;color:inherit;border:0;background:transparent;min-height:56px}
+    input{flex:1;min-width:0;width:100%;padding:0 0 0 20px;border-radius:inherit}
+    input::placeholder{color:#a8a8aa}
+    button{cursor:pointer;touch-action:manipulation}
+    input:focus{outline:none}
+    .field:focus-within{border-color:#00ff59;box-shadow:0 0 0 2px #00ff5929}
+    .field:has([aria-invalid="true"]){border-color:#ff8c83}
+    button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+    #toggle{width:58px;color:#b4b4b3;display:grid;place-items:center;border-radius:16px}
+    #toggle:hover{color:#fff}
+    #toggle[aria-pressed=false] .slash{display:none}
+    #submit{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;border-radius:99px;background:#00ff59;color:#060606;font:800 18px/1 Telegraf,Arial,sans-serif;letter-spacing:-.02em}
+    #submit:hover{background:#3dff81}
+    #submit:disabled{cursor:progress;opacity:.8}
+    #status{font-size:14px;color:#ffaca4;min-height:2.9em;margin:14px 0 0}
+    @media(max-width:390px){body{padding-inline:20px}p{font-size:14px}}
+  </style>
+  <script>
+    try {
+      if (sessionStorage.getItem('preview:' + new URL('./',location.href).pathname + 'dde59cd5d8e6aad3b849feeb5ca076b8')) {
+        document.documentElement.dataset.resuming = '';
+      }
+    } catch {}
+  </script>
+  <script defer onerror="delete document.documentElement.dataset.resuming" src="./unlock.js?v=dde59cd5d8e6aad3b849feeb5ca076b8"></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
- <defs>
-  <filter id="ray-color" primitiveUnits="objectBoundingBox" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
-   <!-- Keep a near-black graphite floor. Exclude green so beam highlights cannot raise the shadows. -->
-   <feColorMatrix in="SourceGraphic" type="matrix" values="
-      .210 0 .055 0 .007
-      .230 0 .060 0 .008
-      .260 0 .069 0 .009
-      0    0 0    1 0" result="graphite"/>
-   <feColorMatrix in="SourceGraphic" type="matrix" values="
-      .047 .157 .016 0 0
-      .251 .844 .085 0 0
-      .128 .429 .043 0 0
-      10   -10  7  .58 0" result="green"/>
-   <feBlend in="green" in2="SourceGraphic" result="lit"/>
-   <!-- The small guide tile needs more light in the faint beams. Leave bright peaks alone. -->
-   <feColorMatrix in="lit" type="matrix" values="
-      1  0   0 0 0
-      0  1   0 0 0
-      0  0   1 0 0
-      0 -2.3 0 1 0" result="fillLight"/>
-   <feBlend in="lit" in2="fillLight" mode="screen" result="tileLight"/>
-   <feImage href="assets/hero/order-ray-mask-r15.svg" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="beams"/>
-   <feComposite id="beam-clip" in="lit" in2="beams" operator="in" result="rays"/>
-   <feBlend in="rays" in2="graphite"/>
-  </filter>
- </defs>
-</svg>
-<div class="phone"><div class="screen">
-<img class="wallpaper" src="assets/hero/order-rays-r06.png" width="850" height="1850" alt="">
-<img class="status" src="assets/hero/order-iphone-status.png?v=silver-aligned" width="1320" height="186" alt="">
-<nav aria-label="Order progress"><h1 class="order-heading" tabindex="-1">Order cards</h1><div class="progress" role="img"><i></i><i></i><i></i><i></i></div></nav>
-<main><h2 id="title" tabindex="-1" hidden></h2>
-<form id="order">
-<section>
-<fieldset aria-label="Delivery method">
- <div class="choices">
-  <svg class="delivery-lens" viewBox="0 0 870 186" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-   <defs>
-    <filter id="delivery-rays" filterUnits="userSpaceOnUse" x="-52" y="-127" width="974" height="440" color-interpolation-filters="sRGB">
-     <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="frost"/>
-     <feImage x="0" y="0" width="870" height="186" preserveAspectRatio="none" result="profile"/>
-     <feDisplacementMap in="frost" in2="profile" xChannelSelector="R" yChannelSelector="G" scale="500"/>
-     <feGaussianBlur stdDeviation="4.5"/>
-     <feComposite in2="profile" operator="in" result="edge"/>
-     <feMerge><feMergeNode in="frost"/><feMergeNode in="edge"/></feMerge>
-     <feGaussianBlur stdDeviation="1.25" result="glass"/>
-     <!-- Frost the selected pill independently so it cannot pull the rim into the centre. -->
-     <feGaussianBlur in="frost" stdDeviation="23" result="soft"/>
-     <feImage x="0" y="0" width="870" height="186" preserveAspectRatio="none" result="selection"/>
-     <feComposite in="soft" in2="selection" operator="in"/>
-     <feComposite in2="glass" operator="over"/>
-    </filter>
-   </defs>
-   <g filter="url(#delivery-rays)"><image preserveAspectRatio="none"/></g>
-  </svg>
-  <label class="choice">
-   <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M3.5 17H2V6a1 1 0 0 1 1-1h11v12H8.5M14 8h4l4 5v4h-1.5m-5 0H14"/>
-    <circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/>
-   </svg>
-   International UPS<input type="radio" name="delivery" value="International UPS" checked>
-  </label>
-  <label class="choice">
-   <svg viewBox="0 0 24 24" aria-hidden="true">
-    <g id="locker-icon"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M4 12h16M8 7.25h1m-1 9.5h1"/></g>
-   </svg>
-   EU locker<input type="radio" name="delivery" value="EU locker">
-  </label>
- </div>
-</fieldset>
-<div class="entry-fields fields">
- <label data-ups>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 20.5C4 17 7 15 12 15s8 2 8 5.5"/></svg>
-  <span>Recipient</span><input name="recipient" autocomplete="name" placeholder="Full name" required>
- </label>
- <label data-ups>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11.5-8 11.5S4 15 4 10a8 8 0 0 1 16 0Z"/><circle class="accent" cx="12" cy="10" r="2.7"/></svg>
-  <span>City</span><input name="city" placeholder="City name" autocomplete="address-level2" required>
- </label>
- <label data-locker>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/></svg>
-  <span>Country</span><input name="country" placeholder="Country name" autocomplete="country-name" required>
- </label>
- <label data-locker>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3 6 21M18 3l-4 18"/><path class="accent" d="M4 8h17M3 16h17"/></svg>
-  <span>Postal code</span><input name="postal" placeholder="ZIP or postal code" autocomplete="postal-code" required>
- </label>
-</div>
-<label class="referral">
- <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h7l9 9a2 2 0 0 1 0 2.8L15 21a2 2 0 0 1-2.8 0L3 12Z"/><circle class="accent" cx="8.4" cy="8.4" r="1.2"/></svg>
- <span>Referral code</span><input name="referral" placeholder="Optional" autocomplete="off" autocapitalize="none" spellcheck="false">
-</label>
-<div class="order-stage"><div class="art">
- <svg class="card" viewBox="0 0 982 622" role="img" aria-label="Graphite Goblin card">
-  <defs><image id="graphite-face" href="assets/hero/portrait-wallet-clean-seat-Original.png" width="622" height="982"/></defs>
-  <g transform="translate(0 622) rotate(-90)">
-   <use href="#graphite-face"/>
-   <!-- Continue the same graphite finish through the network-mark area in this preview. -->
-   <svg x="85" y="767" width="54" height="160" viewBox="85 740 54 22" preserveAspectRatio="none"><use href="#graphite-face"/></svg>
-  </g>
- </svg>
-</div>
-<div class="product"><strong>Goblin Black MC</strong><div class="amount">$350.00 <span>USD</span></div><small><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 12H2.8A1.8 1.8 0 0 1 1 10.2V5.8A1.8 1.8 0 0 1 2.8 4H13"/><rect x="5" y="7" width="13.5" height="9" rx="2"/></svg>Physical + virtual</small></div></div>
-
-</section>
-<section hidden><div class="fields">
- <label data-ups>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/section/iphone/glyphs.svg#home"/></svg>
-  <span>Street address</span><input name="street" autocomplete="street-address" placeholder="Street, number, apartment" required>
- </label>
- <label data-ups>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path class="accent" d="M9 3v15m6-12v15"/></svg>
-  <span>State / province</span><input name="region" placeholder="Optional" autocomplete="address-level1">
- </label>
- <label data-locker>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#locker-icon"/></svg>
-  <span>Locker ID or address</span><input name="locker" placeholder="Locker code or street address" required>
- </label>
-</div></section>
-<section hidden>
- <div class="fields">
-  <label>
-   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path class="accent" d="M10 18.5h4"/></svg>
-   <span>Phone</span><input type="tel" name="phone" autocomplete="tel" placeholder="+1 555 0123" required>
-  </label>
-  <label>
-   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 7 7.5 5.5a2.5 2.5 0 0 0 3 0L21 7"/></svg>
-   <span>Contact</span><input name="contact" placeholder="Email, Telegram or SimpleX" required>
-  </label>
- </div>
- <div class="fields pay-block">
-  <label>
-   <svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/section/iphone/glyphs.svg#card-deck"/></svg>
-   <span>Payment method</span><select name="coin" required><option value="">Select coin</option></select>
-  </label>
- </div>
-</section>
-<section hidden><h2>Goblin Black MC</h2><div class="summary" id="summary"></div></section>
-</form></main>
-<footer><div class="cost" hidden><span>Base price</span><strong>$350</strong></div><div class="actions"><button type="submit" form="order" id="next">Continue</button></div><div class="home" aria-hidden="true"></div></footer>
-</div></div>
-<script>
-if(new URLSearchParams(location.search).has('card-embed')){
- document.documentElement.dataset.cardEmbed='';
- document.getElementById('beam-clip').setAttribute('in','tileLight');
- document.querySelector('[name=recipient]').value='Alex Morgan';
- document.querySelector('[name=city]').value='Portland';
-}
-const form=document.querySelector('#order');
-const steps=[...form.querySelectorAll('section')];
-const title=document.querySelector('#title');
-const next=document.querySelector('#next');
-const progress=document.querySelector('.progress');
-let step=0;
-for(const coin of ['BNB','USDC (BEP20)','USDT (BEP20)','Bitcoin','Ethereum','USDC (Ethereum)','USDT (Ethereum)','Solana','USDC (Solana)','USDT (Solana)','Tron','USDT (Tron)','Monero']) form.elements.coin.add(new Option(coin));
-function render(focus=true){
- const locker=form.elements.delivery.value==='EU locker';
- const titles=['',locker?'Locker details':'Shipping address','Contact & payment','Review order'];
- title.hidden=step===0;
- title.textContent=titles[step];
- form.querySelectorAll('[data-ups]').forEach(label=>label.hidden=locker);
- const destination=locker?steps[0].querySelector('.fields'):steps[1].querySelector('.fields');
- for(const name of ['country','postal']) destination.append(form.elements[name].closest('label'));
- form.querySelectorAll('[data-locker]').forEach(label=>label.hidden=!locker && !label.querySelector('[name="postal"],[name="country"]'));
- steps.forEach((section,index)=>{
-   section.hidden=index!==step;
-   for(const input of section.querySelectorAll('input,select')) input.disabled=section.hidden||input.closest('label').hidden;
- });
- progress.setAttribute('aria-label','Step '+(step+1)+' of '+steps.length);
- [...progress.children].forEach((item,index)=>item.classList.toggle('done',index<=step));
- document.querySelector('.cost').hidden=step===0;
- next.textContent=['Continue','Continue','Review order','Edit order'][step];
- if(step===3){
-   const value=name=>form.elements[name].value.trim();
-   const address=(locker?['locker','postal','country']:['recipient','street','city','region','postal','country']).map(value).filter(Boolean).join(', ');
-   const summary=document.querySelector('#summary'); summary.replaceChildren();
-   const details=[['Delivery',value('delivery')],['Address',address],['Phone',value('phone')],['Contact',value('contact')],['Pay with',value('coin')]];
-   if(value('referral')) details.push(['Referral code',value('referral')]);
-   for(const [name,text] of details){
-     const row=document.createElement('div');row.className='row';
-     const label=document.createElement('span');label.textContent=name;
-     const output=document.createElement('strong');output.textContent=text;
-     row.append(label,output);summary.append(row);
-   }
- }
- if(focus) (step===0 ? document.querySelector('.order-heading') : title).focus({preventScroll:true});
-}
-form.addEventListener('change',e=>{if(e.target.name==='delivery')render(false)});
-form.addEventListener('submit',event=>{event.preventDefault();step=(step+1)%steps.length;render()});
-render(false);
-
-// The glass profile is fixed in the slider's 870 × 186 coordinate system.
-function mapRayEdges(filter){
- const mask=filter.querySelector('feImage[result="profile"]');
- const map=document.createElement('canvas');
- map.width=mask.width.baseVal.value;
- map.height=mask.height.baseVal.value;
- const ctx=map.getContext('2d');
- const {width,height}=map;
- const offsets=ctx.createImageData(width,height);
- const encode=255/filter.querySelector('feDisplacementMap').scale.baseVal;
- const radius=height/2, rim=height/3, peak=14;
- // The main ray crosses this crop of order-rays-r06 at x≈319 on top and x≈698 below.
- const entry=319, slope=2.04;
- for(let y=0;y<height;y++)for(let x=0;x<width;x++){
-   const u=x+.5, v=y+.5;
-   const px=u-Math.max(radius,Math.min(width-radius,u)), py=v-radius;
-   const distance=Math.hypot(px,py), depth=radius-distance;
-   if(depth<0||depth>=rim)continue;
-
-   // Keep the fold near the edge. The longer return stops at the middle third.
-   const taper=Math.max(0,(depth-peak)/(rim-peak));
-   const strength=depth<peak?1-(1-depth/peak)**2:(1-taper*taper)**2;
-   const dy=-py/distance*63*strength;
-   const dx=-px/distance*42*Math.tanh(63*strength/42);
-
-   // Compress across the refracted ray, tapering toward the curved ends.
-   // Its light and dark values both come from the same blurred wallpaper.
-   const across=u-(entry+slope*(v+dy));
-   const end=Math.min(1,Math.min(u,width-u)/180);
-   const focus=2.27*strength*end*end*(3-2*end);
-   const squeeze=focus*across/(1+(across/152)**2);
-   const i=4*(y*width+x);
-   offsets.data[i]=127.5+encode*(dx+Math.max(-u,Math.min(width-u,squeeze)));
-   offsets.data[i+1]=127.5+encode*dy;
-   // Fade into the unshifted frost, avoiding any residual 8-bit offset.
-   offsets.data[i+3]=255*(1-taper*taper*(3-2*taper));
- }
- ctx.putImageData(offsets,0,0);
- mask.setAttribute('href',map.toDataURL());
-}
-
-function mountDeliveryLens(){
- const wallpaper=document.querySelector('.wallpaper');
- const lens=document.querySelector('.delivery-lens');
- const source=lens.querySelector('image');
- const {width,height}=lens.viewBox.baseVal;
- mapRayEdges(lens.querySelector('#delivery-rays'));
- source.setAttribute('href',wallpaper.src);
- // Blur just the glass under the selected pill. Its icon and label stay sharp.
- const selection=lens.querySelector('feImage[result="selection"]');
- const panel=document.createElement('canvas');
- panel.width=width; panel.height=height;
- const ctx=panel.getContext('2d');
- function selectPanel(box){
-   const rect=form.querySelector('.choice:has(:checked)').getBoundingClientRect();
-   const sx=width/box.width,sy=height/box.height;
-   ctx.clearRect(0,0,width,height);
-   ctx.beginPath();
-   ctx.roundRect((rect.left-box.left)*sx,(rect.top-box.top)*sy,
-     rect.width*sx,rect.height*sy,rect.height*sy/2);
-   ctx.fill();
-   selection.setAttribute('href',panel.toDataURL());
- }
- function align(){
-   const box=lens.getBoundingClientRect(),bg=wallpaper.getBoundingClientRect();
-   if(!box.width||!box.height)return;
-   selectPanel(box);
-   source.setAttribute('x',(bg.left-box.left)*width/box.width);
-   source.setAttribute('y',(bg.top-box.top)*height/box.height);
-   source.setAttribute('width',bg.width*width/box.width);
-   source.setAttribute('height',bg.height*height/box.height);
- }
- form.addEventListener('change',e=>{if(e.target.name==='delivery')align()});
- const observer=new ResizeObserver(align);
- observer.observe(lens);
- observer.observe(wallpaper);
- align();
-}
-mountDeliveryLens();
-</script></body></html>
+  <main>
+    <img src="./collection-mark.svg" alt="Goblin Cards" width="48" height="40">
+    <h1>Private preview</h1>
+    <p>Enter your password to view Goblin Cards.</p>
+    <form id="entry" method="post" action="#" autocomplete="on">
+      <div class="field">
+        <input id="password" type="password" aria-label="Preview password" placeholder="Password" aria-describedby="status" required autocomplete="current-password" autocapitalize="none" spellcheck="false">
+        <button type="button" id="toggle" aria-label="Show password" aria-pressed="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/>
+          </svg>
+        </button>
+      </div>
+      <button id="submit" type="submit" disabled><span>Continue</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <p role="status" aria-live="polite" id="status"></p>
+      <noscript>Please enable JavaScript to open this preview.</noscript>
+    </form>
+  </main>
+</body>
+</html>
